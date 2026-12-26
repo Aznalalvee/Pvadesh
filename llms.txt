@@ -1,0 +1,43 @@
+# Pvadesk.com
+
+> Setup, configuration, branding and integration services for accounts that clients own and verify themselves. We do not sell accounts.
+
+Website: https://pvadesk.com/
+
+## Services (USD per unit)
+
+- Gmail Workspace & Deliverability Setup (Mail): $1.00, minimum 5, estimated 1-2 days. We tune your own Gmail or Workspace mailbox with signatures, filters and sending practices that support inbox placement.
+- Google Voice Routing & Setup (Mail): $4.50, minimum 3, estimated 1 day. Set up call forwarding, voicemail and business hours on the Google Voice number you own.
+- Academic / Edu Email Configuration (Mail): $7.00, minimum 1, estimated 1 day. Connect your school-issued mailbox to your devices with clean folders, forwarding and security settings.
+- Yahoo Mail Inbox & Filter Setup (Mail): $0.65, minimum 10, estimated 1 day. Organize your Yahoo inbox with practical filters, folders and recovery options.
+- Hotmail / Microsoft Mail Setup (Mail): $0.99, minimum 10, estimated 1 day. Secure and organize your existing Microsoft mailbox, including rules and two-step sign-in.
+- Outlook Business & SPF/DKIM Setup (Mail): $1.25, minimum 5, estimated 1-2 days. Authenticate your domain mail with SPF and DKIM and configure Outlook for your team.
+- Instagram Profile Branding & Bio Kit (Social): $3.99, minimum 5, estimated 2 days. Get a bio, highlight covers and visual guidelines made for your own Instagram profile.
+- Twitter (X) Page Optimization & Setup (Social): $3.50, minimum 5, estimated 1-2 days. Sharpen your X page with a header, bio, pinned post plan and security checklist.
+- Facebook Business Page & Pixel Setup (Social): $3.00, minimum 5, estimated 2 days. Build out your business page and connect Meta Pixel tracking to your website.
+- LinkedIn B2B Profile & Outreach Setup (Social): $9.00, minimum 3, estimated 2 days. Refine your real LinkedIn profile and draft a respectful, targeted outreach plan.
+- Snapchat Creator Profile Branding (Social): $3.50, minimum 5, estimated 2 days. Give your Snapchat creator profile a consistent name treatment, artwork and story plan.
+- Telegram Channel & Bot Configuration (Social): $3.00, minimum 5, estimated 1-2 days. Configure your channel, admin permissions and a helpful welcome or FAQ bot.
+- GitHub Repository & Workflow Setup (Dev): $6.00, minimum 3, estimated 1-2 days. Structure your repository with branch rules, templates and a starter Actions workflow.
+- GitHub Student Dev Environment Setup (Dev): $28.00, minimum 1, estimated 2 days. Set up a ready-to-code environment using the student benefits already approved for you.
+- Reddit Community & Brand Page Setup (Social): $4.00, minimum 5, estimated 2 days. Plan your subreddit or brand page with rules, flair and transparent posting guidelines.
+- Discord Server & Role Configuration (Social): $1.50, minimum 10, estimated 1 day. Arrange channels, roles and moderation settings so your Discord server is easy to run.
+- Apple Enterprise MDM & Cert Configuration (Dev): $450.00, minimum 1, estimated 3-7 days. Configure MDM and certificates inside your organization's own Apple-approved program for internal apps.
+- Shopify Storefront & Theme Setup (Business): $75.00, minimum 1, estimated 3-5 days. Launch your own Shopify store with a tailored theme, navigation and checkout settings.
+- Airbnb Host Listing & Calendar Optimization (Business): $55.00, minimum 1, estimated 2-3 days. Improve your listing copy, photo order, pricing calendar and availability sync.
+- Twilio SMS & Voice API Integration (Dev): $45.00, minimum 1, estimated 3-5 days. Integrate SMS and voice into your app using your Twilio account, with consent and opt-out handling.
+- Telnyx SIP Trunking & Messaging Setup (Dev): $40.00, minimum 1, estimated 3-5 days. Connect SIP trunks and messaging routes on your Telnyx account and test them end to end.
+- Indeed Employer Branding & Job Setup (Business): $40.00, minimum 1, estimated 2 days. Polish your employer page and write clear, accurate job posts for your real openings.
+
+## Payment
+
+BTC, LTC, USDT (TRC-20) and USDT (BEP-20), confirmed via Telegram (https://t.me/Pvadesk) or WhatsApp (https://wa.me/13642161047).
+
+- BTC: 15qADHmFCYsey5byVkXTmQT4XP69X1ErwW
+- USDT (TRC-20): TH5MkaLzW8imE2fL1TZRLvNaSNNmrjLLb3
+- USDT (BEP-20): 0x03d0d09403bbb20a2f73611c4a69039d9c19fa4a
+- LTC: LXeWG2yR7f8dRD3QYtk1L2yJkX1Fp3dgC5
+
+## Replacement policy
+
+7-day fix guarantee: report a problem with our configuration within 7 days of delivery and we correct it free. It does not cover platform decisions such as suspensions or rejected applications.

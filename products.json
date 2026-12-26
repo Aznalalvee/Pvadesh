@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "name": "Gmail Workspace & Deliverability Setup",
+    "category": "Mail",
+    "price": 1.0,
+    "min_qty": 5,
+    "delivery_time": "1-2 days",
+    "description": "We tune your own Gmail or Workspace mailbox with signatures, filters and sending practices that support inbox placement."
+  },
+  {
+    "id": 2,
+    "name": "Google Voice Routing & Setup",
+    "category": "Mail",
+    "price": 4.5,
+    "min_qty": 3,
+    "delivery_time": "1 day",
+    "description": "Set up call forwarding, voicemail and business hours on the Google Voice number you own."
+  },
+  {
+    "id": 3,
+    "name": "Academic / Edu Email Configuration",
+    "category": "Mail",
+    "price": 7.0,
+    "min_qty": 1,
+    "delivery_time": "1 day",
+    "description": "Connect your school-issued mailbox to your devices with clean folders, forwarding and security settings."
+  },
+  {
+    "id": 4,
+    "name": "Yahoo Mail Inbox & Filter Setup",
+    "category": "Mail",
+    "price": 0.65,
+    "min_qty": 10,
+    "delivery_time": "1 day",
+    "description": "Organize your Yahoo inbox with practical filters, folders and recovery options."
+  },
+  {
+    "id": 5,
+    "name": "Hotmail / Microsoft Mail Setup",
+    "category": "Mail",
+    "price": 0.99,
+    "min_qty": 10,
+    "delivery_time": "1 day",
+    "description": "Secure and organize your existing Microsoft mailbox, including rules and two-step sign-in."
+  },
+  {
+    "id": 6,
+    "name": "Outlook Business & SPF/DKIM Setup",
+    "category": "Mail",
+    "price": 1.25,
+    "min_qty": 5,
+    "delivery_time": "1-2 days",
+    "description": "Authenticate your domain mail with SPF and DKIM and configure Outlook for your team."
+  },
+  {
+    "id": 7,
+    "name": "Instagram Profile Branding & Bio Kit",
+    "category": "Social",
+    "price": 3.99,
+    "min_qty": 5,
+    "delivery_time": "2 days",
+    "description": "Get a bio, highlight covers and visual guidelines made for your own Instagram profile."
+  },
+  {
+    "id": 8,
+    "name": "Twitter (X) Page Optimization & Setup",
+    "category": "Social",
+    "price": 3.5,
+    "min_qty": 5,
+    "delivery_time": "1-2 days",
+    "description": "Sharpen your X page with a header, bio, pinned post plan and security checklist."
+  },
+  {
+    "id": 9,
+    "name": "Facebook Business Page & Pixel Setup",
+    "category": "Social",
+    "price": 3.0,
+    "min_qty": 5,
+    "delivery_time": "2 days",
+    "description": "Build out your business page and connect Meta Pixel tracking to your website."
+  },
+  {
+    "id": 10,
+    "name": "LinkedIn B2B Profile & Outreach Setup",
+    "category": "Social",
+    "price": 9.0,
+    "min_qty": 3,
+    "delivery_time": "2 days",
+    "description": "Refine your real LinkedIn profile and draft a respectful, targeted outreach plan."
+  },
+  {
+    "id": 11,
+    "name": "Snapchat Creator Profile Branding",
+    "category": "Social",
+    "price": 3.5,
+    "min_qty": 5,
+    "delivery_time": "2 days",
+    "description": "Give your Snapchat creator profile a consistent name treatment, artwork and story plan."
+  },
+  {
+    "id": 12,
+    "name": "Telegram Channel & Bot Configuration",
+    "category": "Social",
+    "price": 3.0,
+    "min_qty": 5,
+    "delivery_time": "1-2 days",
+    "description": "Configure your channel, admin permissions and a helpful welcome or FAQ bot."
+  },
+  {
+    "id": 13,
+    "name": "GitHub Repository & Workflow Setup",
+    "category": "Dev",
+    "price": 6.0,
+    "min_qty": 3,
+    "delivery_time": "1-2 days",
+    "description": "Structure your repository with branch rules, templates and a starter Actions workflow."
+  },
+  {
+    "id": 14,
+    "name": "GitHub Student Dev Environment Setup",
+    "category": "Dev",
+    "price": 28.0,
+    "min_qty": 1,
+    "delivery_time": "2 days",
+    "description": "Set up a ready-to-code environment using the student benefits already approved for you."
+  },
+  {
+    "id": 15,
+    "name": "Reddit Community & Brand Page Setup",
+    "category": "Social",
+    "price": 4.0,
+    "min_qty": 5,
+    "delivery_time": "2 days",
+    "description": "Plan your subreddit or brand page with rules, flair and transparent posting guidelines."
+  },
+  {
+    "id": 16,
+    "name": "Discord Server & Role Configuration",
+    "category": "Social",
+    "price": 1.5,
+    "min_qty": 10,
+    "delivery_time": "1 day",
+    "description": "Arrange channels, roles and moderation settings so your Discord server is easy to run."
+  },
+  {
+    "id": 17,
+    "name": "Apple Enterprise MDM & Cert Configuration",
+    "category": "Dev",
+    "price": 450.0,
+    "min_qty": 1,
+    "delivery_time": "3-7 days",
+    "description": "Configure MDM and certificates inside your organization's own Apple-approved program for internal apps."
+  },
+  {
+    "id": 18,
+    "name": "Shopify Storefront & Theme Setup",
+    "category": "Business",
+    "price": 75.0,
+    "min_qty": 1,
+    "delivery_time": "3-5 days",
+    "description": "Launch your own Shopify store with a tailored theme, navigation and checkout settings."
+  },
+  {
+    "id": 19,
+    "name": "Airbnb Host Listing & Calendar Optimization",
+    "category": "Business",
+    "price": 55.0,
+    "min_qty": 1,
+    "delivery_time": "2-3 days",
+    "description": "Improve your listing copy, photo order, pricing calendar and availability sync."
+  },
+  {
+    "id": 20,
+    "name": "Twilio SMS & Voice API Integration",
+    "category": "Dev",
+    "price": 45.0,
+    "min_qty": 1,
+    "delivery_time": "3-5 days",
+    "description": "Integrate SMS and voice into your app using your Twilio account, with consent and opt-out handling."
+  },
+  {
+    "id": 21,
+    "name": "Telnyx SIP Trunking & Messaging Setup",
+    "category": "Dev",
+    "price": 40.0,
+    "min_qty": 1,
+    "delivery_time": "3-5 days",
+    "description": "Connect SIP trunks and messaging routes on your Telnyx account and test them end to end."
+  },
+  {
+    "id": 22,
+    "name": "Indeed Employer Branding & Job Setup",
+    "category": "Business",
+    "price": 40.0,
+    "min_qty": 1,
+    "delivery_time": "2 days",
+    "description": "Polish your employer page and write clear, accurate job posts for your real openings."
+  }
+]

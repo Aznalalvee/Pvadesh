@@ -1,0 +1,337 @@
+{
+  "current_day_index": 0,
+  "last_run_date": "",
+  "published": [],
+  "rotation": [
+    {
+      "day": 1,
+      "product_id": 1,
+      "platform": "Gmail",
+      "topics": [
+        "SPF alignment failures",
+        "DKIM key setup in Google Admin",
+        "DMARC report reading",
+        "Bulk sender requirements",
+        "Recovering your own locked account",
+        "2-Step Verification with passkeys",
+        "Filters that stop working",
+        "IMAP and OAuth client errors"
+      ]
+    },
+    {
+      "day": 2,
+      "product_id": 17,
+      "platform": "Apple Enterprise",
+      "topics": [
+        "Program eligibility and enrollment",
+        "Distribution certificate renewal",
+        "Expired provisioning profiles",
+        "APNs certificate renewal for MDM",
+        "Untrusted developer errors on managed devices",
+        "Private key backup and custody",
+        "Automated Device Enrollment setup",
+        "Custom Apps versus in-house distribution"
+      ]
+    },
+    {
+      "day": 3,
+      "product_id": 20,
+      "platform": "Twilio",
+      "topics": [
+        "A2P 10DLC registration rejections",
+        "Error 30007 message filtering",
+        "Webhook signature validation",
+        "API keys and token rotation",
+        "STOP and opt-out handling",
+        "Voice webhook timeouts",
+        "Verify rate limits",
+        "Toll-free verification"
+      ]
+    },
+    {
+      "day": 4,
+      "product_id": 18,
+      "platform": "Shopify",
+      "topics": [
+        "Custom domain DNS errors",
+        "Checkout customization limits",
+        "Theme duplication and rollback",
+        "Payment provider onboarding documents",
+        "Staff permissions and two-step login",
+        "Admin API rate limits",
+        "Tax and shipping zone mistakes",
+        "Redirects after a migration"
+      ]
+    },
+    {
+      "day": 5,
+      "product_id": 13,
+      "platform": "GitHub",
+      "topics": [
+        "Actions workflow permissions",
+        "Fine-grained personal access tokens",
+        "OAuth app redirect mismatch",
+        "Branch rulesets",
+        "REST API rate limits",
+        "SSH authentication failures",
+        "Secret scanning alerts",
+        "Two-factor recovery codes"
+      ]
+    },
+    {
+      "day": 6,
+      "product_id": 10,
+      "platform": "LinkedIn",
+      "topics": [
+        "Company page admin roles",
+        "Workplace email verification",
+        "Restoring access to your own profile",
+        "Invitation limits and compliant outreach",
+        "Insight Tag troubleshooting",
+        "Lead form CRM sync",
+        "Two-step verification",
+        "Automation tool policy risks"
+      ]
+    },
+    {
+      "day": 7,
+      "product_id": 21,
+      "platform": "Telnyx",
+      "topics": [
+        "SIP registration failures",
+        "One-way audio and NAT",
+        "10DLC campaign registration",
+        "Messaging webhook retries",
+        "Outbound voice profiles",
+        "Caller ID and STIR SHAKEN",
+        "API key security",
+        "TLS and SRTP setup"
+      ]
+    },
+    {
+      "day": 8,
+      "product_id": 2,
+      "platform": "Google Voice",
+      "topics": [
+        "Eligibility and setup requirements",
+        "Call forwarding not ringing",
+        "Verification codes not arriving",
+        "Voicemail transcription settings",
+        "Number porting rules",
+        "Workspace Voice auto attendant",
+        "Inactivity and number reclaim",
+        "Spam call filtering"
+      ]
+    },
+    {
+      "day": 9,
+      "product_id": 9,
+      "platform": "Facebook",
+      "topics": [
+        "Pixel events not firing",
+        "Conversions API deduplication",
+        "Domain verification",
+        "Business portfolio roles",
+        "Page access recovery",
+        "Business verification documents",
+        "Ad account restrictions and appeals",
+        "Two-factor enforcement"
+      ]
+    },
+    {
+      "day": 10,
+      "product_id": 6,
+      "platform": "Outlook",
+      "topics": [
+        "SPF for Microsoft 365",
+        "DKIM CNAME records",
+        "DMARC rollout stages",
+        "High volume sender requirements",
+        "Shared mailbox permissions",
+        "Modern authentication errors",
+        "Mail flow rules",
+        "Quarantine review"
+      ]
+    },
+    {
+      "day": 11,
+      "product_id": 16,
+      "platform": "Discord",
+      "topics": [
+        "Role hierarchy conflicts",
+        "Channel permission overrides",
+        "AutoMod rules",
+        "Verification levels",
+        "Bot intents",
+        "Webhook rate limits",
+        "Moderator two-factor requirement",
+        "Audit log review"
+      ]
+    },
+    {
+      "day": 12,
+      "product_id": 19,
+      "platform": "Airbnb",
+      "topics": [
+        "Host identity verification steps",
+        "Calendar iCal sync delays",
+        "Double booking prevention",
+        "Co-host permissions",
+        "Listing visibility factors",
+        "Payout method checks",
+        "Local registration numbers",
+        "Account security"
+      ]
+    },
+    {
+      "day": 13,
+      "product_id": 7,
+      "platform": "Instagram",
+      "topics": [
+        "Switching to a professional account",
+        "Recovering your own hacked profile",
+        "Linking to Meta Business portfolio",
+        "Two-factor authentication",
+        "API publishing limits",
+        "Account Status and appeals",
+        "Bio link and contact buttons",
+        "Third-party app access review"
+      ]
+    },
+    {
+      "day": 14,
+      "product_id": 3,
+      "platform": "Edu Mail",
+      "topics": [
+        "School mailbox IMAP setup",
+        "Forwarding restrictions",
+        "Multi-factor enrollment",
+        "Mail client OAuth errors",
+        "Student software eligibility",
+        "Alumni mailbox retention",
+        "Phishing defense",
+        "Storage quota cleanup"
+      ]
+    },
+    {
+      "day": 15,
+      "product_id": 12,
+      "platform": "Telegram",
+      "topics": [
+        "Two-step verification password",
+        "Active session review",
+        "Channel admin rights",
+        "BotFather token security",
+        "Webhook setup errors",
+        "Bot API rate limits",
+        "Discussion group linking",
+        "Anti-spam moderation"
+      ]
+    },
+    {
+      "day": 16,
+      "product_id": 22,
+      "platform": "Indeed",
+      "topics": [
+        "Employer verification requests",
+        "Job post rejection reasons",
+        "Duplicate posting rules",
+        "Company page claiming",
+        "User roles",
+        "Applicant tracking integration",
+        "Sponsored job budgets",
+        "Recognizing recruitment phishing"
+      ]
+    },
+    {
+      "day": 17,
+      "product_id": 8,
+      "platform": "X",
+      "topics": [
+        "Recovering your own account",
+        "Two-factor methods",
+        "Developer API access tiers",
+        "API rate limit headers",
+        "Delegated access",
+        "Card preview validation",
+        "Verification subscription requirements",
+        "Automation rules"
+      ]
+    },
+    {
+      "day": 18,
+      "product_id": 14,
+      "platform": "GitHub Student Pack",
+      "topics": [
+        "Official eligibility rules",
+        "Rejected application reasons",
+        "School email and document proof",
+        "Benefit activation",
+        "Codespaces quotas",
+        "Copilot student access",
+        "Renewal and graduation",
+        "Partner offer errors"
+      ]
+    },
+    {
+      "day": 19,
+      "product_id": 4,
+      "platform": "Yahoo Mail",
+      "topics": [
+        "App passwords",
+        "IMAP server settings",
+        "Filter order problems",
+        "Recovery methods",
+        "Sender authentication requirements",
+        "Missing mail and spam folder",
+        "Disposable address setup",
+        "Sign-in activity review"
+      ]
+    },
+    {
+      "day": 20,
+      "product_id": 15,
+      "platform": "Reddit",
+      "topics": [
+        "Subreddit rule design",
+        "AutoModerator syntax",
+        "Self-promotion guidelines",
+        "Data API rate limits",
+        "Moderator permissions",
+        "Spam filter false positives",
+        "Two-factor setup",
+        "Brand transparency"
+      ]
+    },
+    {
+      "day": 21,
+      "product_id": 11,
+      "platform": "Snapchat",
+      "topics": [
+        "Public Profile eligibility",
+        "Two-factor authentication",
+        "Login Verification recovery",
+        "Business account roles",
+        "Snap Pixel troubleshooting",
+        "Story analytics",
+        "Brand safety reporting",
+        "Third-party app access"
+      ]
+    },
+    {
+      "day": 22,
+      "product_id": 5,
+      "platform": "Hotmail",
+      "topics": [
+        "Microsoft account security info",
+        "Outlook.com IMAP and OAuth",
+        "Alias management",
+        "Recovery form for your own account",
+        "Inbox rules failing",
+        "Junk filter safe senders",
+        "Passkey setup",
+        "Sync errors on phones"
+      ]
+    }
+  ]
+}
