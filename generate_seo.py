@@ -25,27 +25,41 @@ products = [
     {"id": 22, "slug": "buy-indeed-employer-accounts", "name": "Indeed Employer Accounts", "cat": "Business", "price": "40", "min": "1", "desc": "Verified Indeed employer accounts for instant job posting and targeted candidate sourcing."}
 ]
 
-DOMAIN = "https://pvadesh.com"
+DOMAIN = "https://pvadesk.com"
 
 def build_html(p):
+    schema_product = (
+        '{"@context":"https://schema.org","@type":"Product",'
+        f'"name":"Verified {p["name"]}","description":"{p["desc"]}",'
+        '"brand":{"@type":"Brand","name":"Pvadesk"},'
+        f'"offers":{{"@type":"Offer","priceCurrency":"USD","price":"{p["price"]}",'
+        f'"availability":"https://schema.org","url":"{DOMAIN}/products/{p["slug"]}/"}}}}'
+    )
+    schema_faq = (
+        '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['
+        f'{{"@type":"Question","name":"How fast will I receive my {p["name"]} after payment?",'
+        f'"acceptedAnswer":{{"@type":"Answer","text":"Orders for {p["name"]} are delivered automatically or within minutes after crypto confirmation."}}}},'
+        f'{{"@type":"Question","name":"Do you offer a replacement guarantee on {p["name"]}?",'
+        f'"acceptedAnswer":{{"@type":"Answer","text":"Yes, every {p["name"]} order includes a replacement guarantee for any login or verification issue upon first check."}}}}'
+        ']}'
+    )
     lines = [
         '<!DOCTYPE html>',
         '<html lang="en" class="dark">',
         '<head>',
         '<meta charset="UTF-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        f'<title>Buy Verified {p["name"]} in Bulk — Instant Delivery | Pvadesh</title>',
-        f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} Same-day delivery & replacement guarantee at Pvadesh.">',
+        f'<title>Buy Verified {p["name"]} in Bulk — Instant Delivery | Pvadesk</title>',
+        f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} Same-day delivery & replacement guarantee at Pvadesk.">',
         f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">',
         '<script src="https://tailwindcss.com"></script>',
-        '<script type="application/ld+json">',
-        f'{{"@context":"https://schema.org","@type":"Product","name":"Verified {p["name"]}","description":"{p["desc"]}","brand":{{"@type":"Brand","name":"Pvadesh"}},"offers":{{"@type":"Offer","priceCurrency":"USD","price":"{p["price"]}","availability":"https://schema.org","url":"{DOMAIN}/products/{p["slug"]}/"}}}}',
-        '</script>',
+        f'<script type="application/ld+json">{schema_product}</script>',
+        f'<script type="application/ld+json">{schema_faq}</script>',
         '</head>',
         '<body class="bg-[#0b0f19] text-gray-200 font-sans antialiased">',
         '<header class="border-b border-gray-800 bg-[#0b0f19]/90 sticky top-0 z-50">',
         '<div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">',
-        '<a href="/" class="text-xl font-black text-white tracking-tight">PVADESH<span class="text-blue-500">.</span></a>',
+        '<a href="/" class="text-xl font-black text-white tracking-tight">PVADESK<span class="text-blue-500">.</span></a>',
         '<a href="/#catalog" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white">← All Accounts</a>',
         '</div></header>',
         '<main class="max-w-4xl mx-auto px-4 py-12">',
@@ -59,7 +73,7 @@ def build_html(p):
         f'<a href="/product.html?id={p["id"]}" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">Order {p["name"]} Now →</a>',
         '</div></div>',
         '<section class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 mb-8">',
-        f'<h2 class="text-xl font-bold text-white mb-4">Why Buy {p["name"]} from Pvadesh?</h2>',
+        f'<h2 class="text-xl font-bold text-white mb-4">Why Buy {p["name"]} from Pvadesk?</h2>',
         '<ul class="space-y-3 text-sm text-gray-300">',
         '<li>✓ <strong>Clean Residential IP Creation:</strong> Every account is registered on unique residential IPs for maximum stability.</li>',
         '<li>✓ <strong>Full Recovery Access:</strong> Includes primary login credentials, recovery email, and 2FA details where applicable.</li>',
@@ -69,20 +83,3 @@ def build_html(p):
         '<section class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8">',
         '<h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>',
         '<div class="space-y-4 text-sm">',
-        f'<div><h3 class="font-bold text-white">How fast will I receive my {p["name"]} after payment?</h3><p class="text-gray-400 mt-1">Orders for {p["name"]} are delivered immediately after blockchain confirmation.</p></div>',
-        f'<div><h3 class="font-bold text-white">Can I buy {p["name"]} in bulk?</h3><p class="text-gray-400 mt-1">Yes, bulk orders are supported with volume discounts for agencies and resellers.</p></div>',
-        '</div></section></main>',
-        '<footer class="border-t border-gray-800 py-8 text-center text-xs text-gray-500">© 2026 Pvadesh.com — Bulk Verified Accounts & Digital Assets.</footer>',
-        '</body></html>'
-    ]
-    return "\n".join(lines)
-
-sitemap_lines = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://sitemaps.org">',
-    f'  <url><loc>{DOMAIN}/</loc><priority>1.0</priority></url>'
-]
-
-for p in products:
-    folder = os.path.join("products", p["slug"])
-    os.makedirs(folder, exist_ok=True)
