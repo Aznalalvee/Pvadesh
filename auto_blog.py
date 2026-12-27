@@ -5,6 +5,7 @@ ROOT = Path(__file__).resolve().parent
 KEY = os.environ["GEMINI_API_KEY"]
 SITE = "https://pvadesk.com"
 MODEL = "gemini-2.5-flash"
+API_BASE = "https://" + "https://googleapis.com" + "/v1beta/models/"
 
 def pick(cfg, today):
     used = {(p["product_id"], p["topic"]) for p in cfg.get("published", [])}
@@ -22,8 +23,9 @@ def pick(cfg, today):
 def generate(platform, topic, today):
     prompt = f"""Today is {today}. Write a comprehensive, factual technical guide of about 900 words on "{platform}: {topic}" for people managing their own account and digital workspace. Include exact settings paths, security setup tips, verification rules, and troubleshooting steps. Start with <aside><h2>Quick Summary</h2>...</aside> and include one clean HTML comparison table. Never explain how to bypass verification, evade bans, or buy/sell accounts. Return ONLY clean HTML fragment using h2, h3, p, ul, ol, li, table, thead, tbody, tr, th, td, code, strong, aside (no markdown backticks, no html/body tags)."""
     body = {"contents": [{"parts": [{"text": prompt}]}]}
+    url = f"{API_BASE}{MODEL}:generateContent"
     req = urllib.request.Request(
-        f"https://googleapis.com{MODEL}:generateContent",
+        url,
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json", "x-goog-api-key": KEY},
     )
@@ -36,8 +38,6 @@ def generate(platform, topic, today):
 def main():
     cfg_path = ROOT / "rotation_config.json"
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-    index_path = ROOT / "index.html"
-    index = index_path.read_text(encoding="utf-8")
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     r, topic = pick(cfg, today)
     article = generate(r["platform"], topic, today)
