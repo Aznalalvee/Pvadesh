@@ -1,7 +1,5 @@
 import os
-import json
 
-# আপনার ২২টি প্রোডাক্টের তথ্য ও SEO ডাটা
 products = [
     {"id": 1, "slug": "buy-gmail-accounts", "name": "Gmail Accounts", "cat": "Mail", "price": "1", "min": "5", "desc": "Phone-verified Gmail accounts with full recovery access, aged options, and clean IP creation for business and marketing."},
     {"id": 2, "slug": "buy-google-voice-accounts", "name": "Google Voice Accounts", "cat": "Mail", "price": "4.5", "min": "3", "desc": "Verified Google Voice accounts with US numbers, ready for calls, SMS verification, and business communication."},
@@ -125,3 +123,6 @@ html_template = """<!DOCTYPE html>
         </div>
         <div>
           <h3 class="font-bold text-white">Can I buy {name} in bulk?</h3>
+          <p class="text-gray-400 mt-1">Yes, bulk orders are supported with volume discounts for agencies and resellers.</p>
+        </div>
+      </div>
