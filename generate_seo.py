@@ -28,58 +28,39 @@ products = [
 DOMAIN = "https://pvadesk.com"
 
 def build_html(p):
-    schema_product = (
-        '{"@context":"https://schema.org","@type":"Product",'
-        f'"name":"Verified {p["name"]}","description":"{p["desc"]}",'
-        '"brand":{"@type":"Brand","name":"Pvadesk"},'
-        f'"offers":{{"@type":"Offer","priceCurrency":"USD","price":"{p["price"]}",'
-        f'"availability":"https://schema.org","url":"{DOMAIN}/products/{p["slug"]}/"}}}}'
-    )
-    schema_faq = (
-        '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['
-        f'{{"@type":"Question","name":"How fast will I receive my {p["name"]} after payment?",'
-        f'"acceptedAnswer":{{"@type":"Answer","text":"Orders for {p["name"]} are delivered automatically or within minutes after crypto confirmation."}}}},'
-        f'{{"@type":"Question","name":"Do you offer a replacement guarantee on {p["name"]}?",'
-        f'"acceptedAnswer":{{"@type":"Answer","text":"Yes, every {p["name"]} order includes a replacement guarantee for any login or verification issue upon first check."}}}}'
-        ']}'
-    )
-    lines = [
-        '<!DOCTYPE html>',
-        '<html lang="en" class="dark">',
-        '<head>',
-        '<meta charset="UTF-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        f'<title>Buy Verified {p["name"]} in Bulk — Instant Delivery | Pvadesk</title>',
-        f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} Same-day delivery & replacement guarantee at Pvadesk.">',
-        f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">',
-        '<script src="https://tailwindcss.com"></script>',
-        f'<script type="application/ld+json">{schema_product}</script>',
-        f'<script type="application/ld+json">{schema_faq}</script>',
-        '</head>',
-        '<body class="bg-[#0b0f19] text-gray-200 font-sans antialiased">',
-        '<header class="border-b border-gray-800 bg-[#0b0f19]/90 sticky top-0 z-50">',
-        '<div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">',
-        '<a href="/" class="text-xl font-black text-white tracking-tight">PVADESK<span class="text-blue-500">.</span></a>',
-        '<a href="/#catalog" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white">← All Accounts</a>',
-        '</div></header>',
-        '<main class="max-w-4xl mx-auto px-4 py-12">',
-        f'<nav class="text-xs text-gray-400 mb-6"><a href="/" class="hover:text-white">Home</a> / <a href="/#catalog" class="hover:text-white">{p["cat"]}</a> / <span class="text-gray-200">{p["name"]}</span></nav>',
-        '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 mb-8">',
-        f'<span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-600/20 text-blue-400 mb-3">{p["cat"]}</span>',
-        f'<h1 class="text-2xl sm:text-4xl font-black text-white mb-4">Buy Verified {p["name"]}</h1>',
-        f'<p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">{p["desc"]}</p>',
-        '<div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-gray-800">',
-        f'<div><span class="text-xs text-gray-400 block">Price per account (Min: {p["min"]})</span><span class="text-3xl font-black text-white">${p["price"]}</span></div>',
-        f'<a href="/product.html?id={p["id"]}" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">Order {p["name"]} Now →</a>',
-        '</div></div>',
-        '<section class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 mb-8">',
-        f'<h2 class="text-xl font-bold text-white mb-4">Why Buy {p["name"]} from Pvadesk?</h2>',
-        '<ul class="space-y-3 text-sm text-gray-300">',
-        '<li>✓ <strong>Clean Residential IP Creation:</strong> Every account is registered on unique residential IPs for maximum stability.</li>',
-        '<li>✓ <strong>Full Recovery Access:</strong> Includes primary login credentials, recovery email, and 2FA details where applicable.</li>',
-        '<li>✓ <strong>Fast Crypto Checkout:</strong> Pay securely with USDT (TRC20/BEP20), BTC, or LTC with instant order processing.</li>',
-        '<li>✓ <strong>Replacement Guarantee:</strong> Guaranteed working accounts verified prior to delivery.</li>',
-        '</ul></section>',
-        '<section class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8">',
-        '<h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>',
-        '<div class="space-y-4 text-sm">',
+    s_prod = f'{{"@context":"https://schema.org","@type":"Product","name":"Verified {p["name"]}","description":"{p["desc"]}","brand":{{"@type":"Brand","name":"Pvadesk"}},"offers":{{"@type":"Offer","priceCurrency":"USD","price":"{p["price"]}","availability":"https://schema.org","url":"{DOMAIN}/products/{p["slug"]}/"}}}}'
+    s_faq = f'{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{"@type":"Question","name":"How fast will I receive my {p["name"]} after payment?","acceptedAnswer":{{"@type":"Answer","text":"Orders for {p["name"]} are delivered automatically or within minutes after crypto confirmation."}}}},{{"@type":"Question","name":"Do you offer a replacement guarantee on {p["name"]}?","acceptedAnswer":{{"@type":"Answer","text":"Yes, every {p["name"]} order includes a replacement guarantee for any login or verification issue upon first check."}}}}]}}'
+    return (
+        '<!DOCTYPE html><html lang="en" class="dark"><head><meta charset="UTF-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+        f'<title>Buy Verified {p["name"]} in Bulk — Instant Delivery | Pvadesk</title>'
+        f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} Same-day delivery & replacement guarantee at Pvadesk.">'
+        f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">'
+        '<script src="https://tailwindcss.com"></script>'
+        f'<script type="application/ld+json">{s_prod}</script>'
+        f'<script type="application/ld+json">{s_faq}</script>'
+        '</head><body class="bg-[#0b0f19] text-gray-200 font-sans antialiased">'
+        '<header class="border-b border-gray-800 bg-[#0b0f19]/90 sticky top-0 z-50">'
+        '<div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">'
+        '<a href="/" class="text-xl font-black text-white tracking-tight">PVADESK<span class="text-blue-500">.</span></a>'
+        '<a href="/#catalog" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white">← All Accounts</a>'
+        '</div></header><main class="max-w-4xl mx-auto px-4 py-12">'
+        f'<nav class="text-xs text-gray-400 mb-6"><a href="/" class="hover:text-white">Home</a> / <a href="/#catalog" class="hover:text-white">{p["cat"]}</a> / <span class="text-gray-200">{p["name"]}</span></nav>'
+        '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 mb-8">'
+        f'<span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-600/20 text-blue-400 mb-3">{p["cat"]}</span>'
+        f'<h1 class="text-2xl sm:text-4xl font-black text-white mb-4">Buy Verified {p["name"]}</h1>'
+        f'<p class="text-gray-400 text-sm sm:text-base leading-relaxed mb-6">{p["desc"]}</p>'
+        '<div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-gray-800">'
+        f'<div><span class="text-xs text-gray-400 block">Price per account (Min: {p["min"]})</span><span class="text-3xl font-black text-white">${p["price"]}</span></div>'
+        f'<a href="/product.html?id={p["id"]}" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">Order {p["name"]} Now →</a>'
+        '</div></div><section class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 mb-8">'
+        f'<h2 class="text-xl font-bold text-white mb-4">Why Buy {p["name"]} from Pvadesk?</h2>'
+        '<ul class="space-y-3 text-sm text-gray-300">'
+        '<li>✓ <strong>Clean Residential IP Creation:</strong> Every account is registered on unique residential IPs for maximum stability.</li>'
+        '<li>✓ <strong>Full Recovery Access:</strong> Includes primary login credentials, recovery email, and 2FA details where applicable.</li>'
+        '<li>✓ <strong>Fast Crypto Checkout:</strong> Pay securely with USDT (TRC20/BEP20), BTC, or LTC with instant order processing.</li>'
+        '<li>✓ <strong>Replacement Guarantee:</strong> Guaranteed working accounts verified prior to delivery.</li>'
+        '</ul></section><section class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8">'
+        '<h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2><div class="space-y-4 text-sm">'
+        f'<div><h3 class="font-bold text-white">How fast will I receive my {p["name"]} after payment?</h3><p class="text-gray-400 mt-1">Orders for {p["name"]} are delivered immediately after blockchain confirmation.</p></div>'
+        f'<div><h3 class="font-bold text-white">Can I buy {p["name"]} in bulk?</h3><p class="text-gray-400 mt-1">Yes, bulk orders are supported with volume discounts for agencies and resellers.</p></div>'
