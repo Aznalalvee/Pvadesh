@@ -7,6 +7,12 @@
       "topic": "SPF alignment failures",
       "slug": "gmail-spf-alignment-failures",
       "date": "2026-12-27"
+    },
+    {
+      "product_id": 1,
+      "topic": "DKIM key setup in Google Admin",
+      "slug": "gmail-dkim-key-setup-in-google-admin",
+      "date": "2026-12-27"
     }
   ],
   "rotation": [

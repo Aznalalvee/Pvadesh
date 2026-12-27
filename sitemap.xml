@@ -2,4 +2,5 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://pvadesk.com/</loc></url>
   <url><loc>https://pvadesk.com/blog/gmail-spf-alignment-failures</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://pvadesk.com/blog/gmail-dkim-key-setup-in-google-admin</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>
