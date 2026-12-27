@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Gmail: DMARC report reading | Pvadesk.com</title>
+<meta name="description" content="Technical troubleshooting guide: Gmail: DMARC report reading.">
+<link rel="canonical" href="https://pvadesk.com/blog/gmail-dmarc-report-reading">
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui;max-width:44rem;margin:auto;padding:1.5rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #888;padding:.5rem}aside{border:1px solid #888;padding:1rem;border-radius:8px;margin-bottom:1.5rem}</style>
+</head><body><p><a href="/">&larr; Back to Pvadesk.com</a></p><h1>Gmail: DMARC report reading</h1><aside><h2>Quick Summary</h2><p>This technical guide explains how to access, read, and interpret Domain-based Message Authentication, Reporting, and Conformance (DMARC) XML and aggregate reports for your Google Workspace or personal Gmail domain. Proper analysis ensures your outbound emails do not land in spam and protects your domain from spoofing and phishing.</p></aside>
+
+<h2>Introduction to DMARC Reports in Google Workspace</h2>
+
+<p>DMARC is an email authentication protocol that builds upon SPF (Sender Policy Framework) and DKIM (DomainKeys Identified Mail). When you configure a DMARC record for your custom domain used with Google Workspace, receiving mail servers send daily XML reports back to your designated reporting address (<code>rua</code> tag). These reports detail every message claiming to originate from your domain, revealing authentication passes, failures, and the IP addresses sending on your behalf.</p>
+
+<p>For independent workspace administrators, reviewing these reports is critical. Without them, you remain blind to misconfigured mailing tools, third-party marketing software permissions, and active domain spoofing attempts.</p>
+
+<h2>Google Workspace Setup and Configuration Paths</h2>
+
+<p>Before you can read DMARC reports, you must ensure your DNS settings and Google Workspace configurations are accurate. Google Workspace does not automatically generate DMARC records; you must add them via your domain registrar or DNS host.</p>
+
+<h3>Step 1: Verify SPF and DKIM</h3>
+<p>DMARC relies entirely on SPF and DKIM alignment. Ensure both are active in your Google Workspace admin console:</p>
+<ol>
+<li>Log in to the <strong>Google Admin console</strong> using an administrator account.</li>
+<li>Navigate to <strong>Apps</strong> > <strong>Google Workspace</strong> > <strong>Gmail</strong> > <strong>Authenticate email</strong>.</li>
+<li>Select your domain from the dropdown menu and click <strong>Start authentication</strong> for DKIM. Follow the steps to add the CNAME record to your DNS host.</li>
+<li>Verify your SPF record exists in your DNS host as a TXT record containing: <code>v=spf1 include:_spf.google.com ~all</code>.</li>
+</ol>
+
+<h3>Step 2: Publish the DMARC TXT Record</h3>
+<p>Create a TXT record in your DNS provider with the host name <code>_dmarc.yourdomain.com</code>. A standard monitoring-phase record looks like this:</p>
+<code>v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; sp=none; pct=100</code>
+
+<h2>Structure of a DMARC XML Report</h2>
+
+<p>DMARC aggregate reports arrive as compressed <code>.xml.gz</code> attachments. When unzipped, the raw XML can look intimidating. However, the data follows a strict hierarchical schema broken down into core sections.</p>
+
+<ul>
+<li><strong><code>&lt;report_metadata&gt;</code></strong>: Contains the report ID, the organization generating the report (e.g., Google, Microsoft, Yahoo), and the date range covered.</li>
+<li><strong><code>&lt;policy_published&gt;</code></strong>: Reflects your DMARC settings at the time the email was processed (e.g., policy mode <code>p=none</code>, <code>p=quarantine</code>, or <code>p=reject</code>).</li>
+<li><strong><code>&lt;record&gt;</code></strong>: The core data block containing source IP addresses, message counts, policy evaluation results, and specific authentication identifiers (SPF/DKIM alignment).</li>
+</ul>
+
+<h2>Reading and Interpreting DMARC Data</h2>
+
+<p>To evaluate a record row, look at how the sending IP address performed against your SPF and DKIM alignments. The table below outlines the primary status indicators found in DMARC report rows and what actions you should take.</p>
+
+<table>
+<thead>
+<tr>
+<th>Evaluation Metric</th>
+<th>Status / Result</th>
+<th>Meaning</th>
+<th>Recommended Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source IP</strong></td>
+<td>External IP Address</td>
+<td>The server that transmitted the message to the receiver.</td>
+<td>Identify if this IP belongs to Google Workspace, a verified CRM, or an unknown host.</td>
+</tr>
+<tr>
+<td><strong>SPF Alignment</strong></td>
+<td>Pass / Fail</td>
+<td>Whether the Return-Path domain matches your organizational domain according to SPF rules.</td>
+<td>If failed for a legitimate service, update your SPF record or set up custom return-path routing.</td>
+</tr>
+<tr>
+<td><strong>DKIM Alignment</strong></td>
+<td>Pass / Fail</td>
+<td>Whether the cryptographic signature domain matches your Header From domain.</td>
+<td>If failed, check that your third-party tools are correctly configured with your DKIM keys.</td>
+</tr>
+<tr>
+<td><strong>DMARC Disposition</strong></td>
+<td>None / Quarantine / Reject</td>
+<td>The action the receiving server took based on your DMARC policy.</td>
+<td>Monitor during <code>p=none</code>; ensure legitimate traffic passes before shifting to <code>p=quarantine</code>.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Tools for Parsing DMARC XML Reports</h2>
+
+<p>Reading raw XML files manually is impractical for domains sending high volumes of mail. Workspace administrators typically use one of two methods to process DMARC data:</p>
+
+<ul>
+<li><strong>Open-Source Parsers:</strong> Tools like Parsr, DMARC-Visualizer, or self-hosted scripts parse XML files into readable dashboards or CSV files via local environments.</li>
+<li><strong>SaaS DMARC Monitoring Services:</strong> Third-party platforms aggregate <code>rua</code> reports automatically, providing clean visual dashboards, alerting for sudden authentication drops, and tracking threat actors. Ensure you select a compliant vendor that respects data privacy standards.</li>
+</ul>
+
+<h2>Security Setup Tips and Best Practices</h2>
+
+<p>Proper DMARC management requires a phased rollout to prevent breaking legitimate email delivery flows.</p>
+
+<ol>
+<li><strong>Start in Monitor Mode:</strong> Always launch with <code>p=none</code>. This ensures that misconfigured outbound mail is still delivered while you collect aggregate reports to map your infrastructure.</li>
+<li><strong>Analyze for 14–30 Days:</strong> Allow enough time to capture cyclical mailers, such as monthly billing systems, quarterly newsletters, and automated password reset workflows.</li>
+<li><strong>Transition to Quarantine:</strong> Once all legitimate mail sources show 100% pass rates for SPF or DKIM alignment, update your policy to <code>p=quarantine</code>. This directs unauthenticated emails to the recipient spam folder.</li>
+<li><strong>Enforce Reject:</strong> The ultimate security posture is <code>p=reject</code>, which blocks fraudulent emails entirely before they reach user inboxes, eliminating domain spoofing.</li>
+</ol>
+
+<h2>Troubleshooting Common DMARC Failures</h2>
+
+<p>If your DMARC reports show authentication failures for internal tools or trusted marketing platforms, use this troubleshooting sequence:</p>
+
+<ul>
+<li><strong>Third-Party Senders Failing SPF:</strong> Email marketing platforms often fail SPF alignment because the Return-Path domain does not match your Header From domain. Remedy this by configuring <strong>custom domain alignment (CNAME records)</strong> provided by the vendor.</li>
+<li><strong>Forwarding Breakage:</strong> When an email is forwarded, SPF frequently breaks because the intermediate server changes the source IP. This is an inherent limitation of SPF. However, <strong>DKIM survives forwarding</strong>, which is why maintaining a valid DKIM signature ensures DMARC compliance even after a message is forwarded.</li>
+<li><strong>Subdomain Policy Inheritance:</strong> If you send mail from subdomains (e.g., <code>mail.yourdomain.com</code>), ensure you configure an explicit subdomain policy using the <code>sp=</code> tag if you want a stricter policy than your root domain, or manage separate <code>_dmarc</code> records for each subdomain.</li>
+</ul>
+<hr><p>Need setup or workspace assistance? Visit <a href="/">Pvadesk.com</a>.</p></body></html>
