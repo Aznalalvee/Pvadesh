@@ -1,7 +1,14 @@
 {
   "current_day_index": 0,
-  "last_run_date": "",
-  "published": [],
+  "last_run_date": "2026-12-27",
+  "published": [
+    {
+      "product_id": 1,
+      "topic": "SPF alignment failures",
+      "slug": "gmail-spf-alignment-failures",
+      "date": "2026-12-27"
+    }
+  ],
   "rotation": [
     {
       "day": 1,
