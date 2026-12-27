@@ -69,7 +69,7 @@ def build_html(p):
 
 sitemap_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://sitemaps.org">',
+        '<urlset xmlns="http://sitemaps.org' + '/schemas/sitemap/0.9">',
     f'  <url><loc>{DOMAIN}/</loc><priority>1.0</priority></url>'
 ]
 
