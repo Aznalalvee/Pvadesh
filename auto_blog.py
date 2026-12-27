@@ -22,7 +22,7 @@ def pick(cfg, today):
 def generate(platform, topic, today):
     prompt = f"""Today is {today}. Write a comprehensive, factual technical guide of about 900 words on "{platform}: {topic}" for people managing their own account and digital workspace. Include exact settings paths, security setup tips, verification rules, and troubleshooting steps. Start with <aside><h2>Quick Summary</h2>...</aside> and include one clean HTML comparison table. Never explain how to bypass verification, evade bans, or buy/sell accounts. Return ONLY clean HTML fragment using h2, h3, p, ul, ol, li, table, thead, tbody, tr, th, td, code, strong, aside (no markdown backticks, no html/body tags)."""
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
     )
     text = response.text or ""
