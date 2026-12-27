@@ -64,3 +64,29 @@ def build_html(p):
         '<h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2><div class="space-y-4 text-sm">'
         f'<div><h3 class="font-bold text-white">How fast will I receive my {p["name"]} after payment?</h3><p class="text-gray-400 mt-1">Orders for {p["name"]} are delivered immediately after blockchain confirmation.</p></div>'
         f'<div><h3 class="font-bold text-white">Can I buy {p["name"]} in bulk?</h3><p class="text-gray-400 mt-1">Yes, bulk orders are supported with volume discounts for agencies and resellers.</p></div>'
+                '</div></section></main><footer class="border-t border-gray-800 py-8 text-center text-xs text-gray-500">© 2026 Pvadesk.com — Bulk Verified Accounts & Digital Assets.</footer></body></html>'
+    )
+
+sitemap_lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://sitemaps.org">',
+    f'  <url><loc>{DOMAIN}/</loc><priority>1.0</priority></url>'
+]
+
+for p in products:
+    folder = os.path.join("products", p["slug"])
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_html(p))
+    sitemap_lines.append(f'  <url><loc>{DOMAIN}/products/{p["slug"]}/</loc><priority>0.8</priority></url>')
+
+sitemap_lines.append('</urlset>')
+
+with open("sitemap.xml", "w", encoding="utf-8") as f:
+    f.write("\n".join(sitemap_lines) + "\n")
+
+with open("robots.txt", "w", encoding="utf-8") as f:
+    f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+
+print("SUCCESS: All 22 SEO pages, sitemap.xml, and robots.txt generated for pvadesk.com!")
+
