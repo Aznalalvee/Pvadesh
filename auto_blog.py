@@ -1,11 +1,10 @@
-import datetime, html, json, os, re, sys, urllib.request
+import datetime, html, json, os, re, sys
 from pathlib import Path
+from google import genai
 
 ROOT = Path(__file__).resolve().parent
-KEY = os.environ["GEMINI_API_KEY"]
 SITE = "https://pvadesk.com"
-MODEL = "gemini-2.5-flash"
-API_BASE = "https://" + "https://googleapis.com" + "/v1beta/models/"
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 def pick(cfg, today):
     used = {(p["product_id"], p["topic"]) for p in cfg.get("published", [])}
@@ -22,16 +21,11 @@ def pick(cfg, today):
 
 def generate(platform, topic, today):
     prompt = f"""Today is {today}. Write a comprehensive, factual technical guide of about 900 words on "{platform}: {topic}" for people managing their own account and digital workspace. Include exact settings paths, security setup tips, verification rules, and troubleshooting steps. Start with <aside><h2>Quick Summary</h2>...</aside> and include one clean HTML comparison table. Never explain how to bypass verification, evade bans, or buy/sell accounts. Return ONLY clean HTML fragment using h2, h3, p, ul, ol, li, table, thead, tbody, tr, th, td, code, strong, aside (no markdown backticks, no html/body tags)."""
-    body = {"contents": [{"parts": [{"text": prompt}]}]}
-    url = f"{API_BASE}{MODEL}:generateContent"
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers={"Content-Type": "application/json", "x-goog-api-key": KEY},
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt,
     )
-    with urllib.request.urlopen(req, timeout=240) as res:
-        c = json.loads(res.read().decode("utf-8"))["candidates"][0]
-    text = "".join(p.get("text", "") for p in c["content"]["parts"])
+    text = response.text or ""
     text = re.sub(r"^```(?:html)?|```$", "", text.strip()).strip()
     return text
 
