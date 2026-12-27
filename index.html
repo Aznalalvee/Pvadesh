@@ -115,6 +115,18 @@
       </div>
     </section>
 
+    <section id="catalog" class="py-12 border-b border-gray-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-400">CATALOG</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">All accounts, one shop</h2>
+        </div>
+        <div id="tabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-5"></div>
+    </section>
+
     <section id="how-it-works" class="py-12 border-b border-gray-800/80">
       <div class="text-center max-w-2xl mx-auto mb-8">
         <h2 class="text-2xl sm:text-3xl font-black text-white">How It Works — 3 Simple Steps</h2>
@@ -136,20 +148,6 @@
           <h3 class="font-bold text-white text-lg mb-1">Receive Tested Credentials</h3>
           <p class="text-sm text-gray-400">Receive full login details, recovery emails, and 2FA/proxy notes in a clean format within 15–30 minutes.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="catalog" class="py-12 border-b border-gray-800/80">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-black text-white">Verified Accounts Catalog</h2>
-          <p class="text-sm text-gray-400 mt-1">Click <strong>View Details</strong> on any service to inspect specifications, bulk tiers, and warranty terms.</p>
-        </div>
-        <div id="tabs" class="flex flex-wrap gap-2"></div>
-      </div>
-
-      <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="col-span-full text-center py-8 text-sm text-gray-400">Loading verified catalog...</div>
       </div>
     </section>
 
@@ -293,39 +291,13 @@
       "LTC": CONFIG.WALLET_LTC
     };
 
-    const $ = s => document.querySelector(s);
-    const money = n => (+n).toFixed(2);
-    let P = [], cart = {}, cat = "All";
-
-    const get = id => P.find(p => String(p.id) === String(id));
-    const clamp = (v, p) => Math.max(p.min_qty || 1, Math.floor(+v || (p.min_qty || 1)));
-    const total = () => Object.entries(cart).reduce((s, [id, q]) => {
-      const item = get(id);
-      return item ? s + Math.round(item.price * 100) * q / 100 : s;
-    }, 0);
-
-    function links() {
-      const msg = "Hello Pvadesk, I would like to confirm my order:\n" + Object.entries(cart).map(([id, q]) => {
-        const p = get(id);
-        return p ? "• " + q + "x " + p.name + " ($" + money(p.price * q) + ")" : "";
-      }).filter(Boolean).join("\n") + "\nTotal: $" + money(total()) + " via " + $("#net").value;
-
-      const url = (k, t) => k === "tg"
-        ? "https://t.me/" + CONFIG.TG_USER + "?text=" + encodeURIComponent(t)
-        : "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(t);
-
-      document.querySelectorAll("[data-chat],[data-order]").forEach(a => {
-        const o = a.dataset.order;
-        a.href = url(o || a.dataset.chat, o ? msg : "Hello Pvadesk, I have a question about your verified accounts.");
-      });
-    }
-
-    function draw() {
-      $("#count").textContent = Object.values(cart).reduce((a, b) => a + b, 0);
-      $("#total").textContent = money(total());
-      $("#items").innerHTML = Object.entries(cart).map(([id, q]) => {
-        const p = get(id);
-        if (!p) return "";
-        return '<li class="flex items-center justify-between gap-2 bg-gray-900 border border-gray-800 p-2.5 rounded-xl text-sm">' +
-          '<span><strong>' + q + '×</strong> ' + p.name + '</span>' +
-          '<div class="flex items-center gap-2"
+    const FALLBACK_PRODUCTS = [
+      { id: 1, name: "Gmail Accounts", badge: "M", color: "bg-orange-500", category: "Mail", price: 1.0, min_qty: 5, description: "Phone-verified Gmail accounts with full inbox access. Aged or fresh, US/EU IPs available." },
+      { id: 2, name: "Google Voice Accounts", badge: "V", color: "bg-emerald-500", category: "Mail", price: 4.5, min_qty: 3, description: "Google Voice accounts with US numbers, delivered with the linked Gmail login. Bulk orders & area-code choice." },
+      { id: 3, name: "Instagram Accounts", badge: "IG", color: "bg-pink-600", category: "Social", price: 3.99, min_qty: 5, description: "Phone-verified Instagram accounts with the email attached. Fresh, aged, or custom-niche orders." },
+      { id: 4, name: "Twitter / X Accounts", badge: "X", color: "bg-sky-500", category: "Social", price: 3.5, min_qty: 5, description: "Email + phone verified Twitter (X) accounts. Fresh and aged stock, delivered on Telegram." },
+      { id: 5, name: "Facebook Accounts", badge: "FB", color: "bg-blue-600", category: "Social", price: 3.0, min_qty: 5, description: "Phone-verified Facebook accounts, from fresh to 2010–2014 vintage. 90-day tier with 50+ friends. USA/EU/SEA." },
+      { id: 6, name: "LinkedIn Accounts", badge: "IN", color: "bg-blue-700", category: "Social", price: 9.0, min_qty: 3, description: "PVA LinkedIn accounts, from empty shells to profiles with a photo, headline and connections, for legitimate marketing." },
+      { id: 7, name: "Snapchat Accounts", badge: "SC", color: "bg-yellow-500", category: "Social", price: 3.5, min_qty: 5, description: "Phone-verified Snapchat accounts, fresh or aged 30/60/90 days, with geo options on bulk orders." },
+      { id: 8, name: "Edu Mail Accounts", badge: "E", color: "bg-teal-600", category: "Mail", price: 7.0, min_qty: 1, description: "US .edu mailbox accounts, sold as mailboxes. Clean recovery setup and instant delivery." },
+      { 
