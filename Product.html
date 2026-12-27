@@ -50,161 +50,184 @@
       WALLET_BEP20: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
     };
 
+    const FALLBACK_PRODUCTS = [
+      { id: 1, name: "Gmail Accounts", category: "Mail", price: 1.0, min_qty: 5, description: "Phone-verified Gmail accounts with full inbox access. Aged or fresh, US/EU IPs available." },
+      { id: 2, name: "Google Voice Accounts", category: "Mail", price: 4.5, min_qty: 3, description: "Google Voice accounts with US numbers, delivered with the linked Gmail login. Bulk orders & area-code choice." },
+      { id: 3, name: "Instagram Accounts", category: "Social", price: 3.99, min_qty: 5, description: "Phone-verified Instagram accounts with the email attached. Fresh, aged, or custom-niche orders." },
+      { id: 4, name: "Twitter / X Accounts", category: "Social", price: 3.5, min_qty: 5, description: "Email + phone verified Twitter (X) accounts. Fresh and aged stock, delivered on Telegram." },
+      { id: 5, name: "Facebook Accounts", category: "Social", price: 3.0, min_qty: 5, description: "Phone-verified Facebook accounts, from fresh to 2010–2014 vintage. 90-day tier with 50+ friends. USA/EU/SEA." },
+      { id: 6, name: "LinkedIn Accounts", category: "Social", price: 9.0, min_qty: 3, description: "PVA LinkedIn accounts, from empty shells to profiles with a photo, headline and connections, for legitimate marketing." },
+      { id: 7, name: "Snapchat Accounts", category: "Social", price: 3.5, min_qty: 5, description: "Phone-verified Snapchat accounts, fresh or aged 30/60/90 days, with geo options on bulk orders." },
+      { id: 8, name: "Edu Mail Accounts", category: "Mail", price: 7.0, min_qty: 1, description: "US .edu mailbox accounts, sold as mailboxes. Clean recovery setup and instant delivery." },
+      { id: 9, name: "Yahoo Mail Accounts", category: "Mail", price: 0.65, min_qty: 10, description: "Phone-verified Yahoo Mail accounts — perfect for cheap email verification, signups, and inbox-only use." },
+      { id: 10, name: "Hotmail Accounts", category: "Mail", price: 0.99, min_qty: 10, description: "Bulk Hotmail accounts — Microsoft-verified, USA/EU/Mixed geos, ready for outreach or signup verification." },
+      { id: 11, name: "Outlook Accounts", category: "Mail", price: 1.25, min_qty: 5, description: "Microsoft Outlook accounts with phone verification — ideal for B2B outreach and persona inboxes." },
+      { id: 12, name: "GitHub Accounts", category: "Dev", price: 6.0, min_qty: 1, description: "GitHub accounts — email-verified or phone + email verified, for repo creation, OAuth sign in to developer tools." },
+      { id: 13, name: "Telegram Accounts", category: "Social", price: 3.0, min_qty: 5, description: "Phone-number-registered Telegram accounts, delivered as a tdata folder or session string. Fresh or aged, USA/EU." },
+      { id: 14, name: "GitHub Student Developer Pack Accounts", category: "Dev", price: 28.0, min_qty: 1, description: "A GitHub account bundled with a US .edu email address for developer workflow and cloud credits." }
+    ];
+
     const params = new URLSearchParams(window.location.search);
     const productId = params.get("id");
 
-    fetch("/products.json")
-      .then(r => r.json())
+    function renderProduct(products) {
+      const p = products.find(item => String(item.id) === String(productId)) || products[0];
+      if (!p) return;
+
+      document.title = "Buy Verified " + p.name + " — Instant Delivery & 7-Day Warranty | Pvadesk";
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute("content", "Order verified " + p.name + " at $" + (+p.price).toFixed(2) + " each. Clean residential IP, recovery email included, login tested, and 7-day replacement guarantee.");
+      }
+
+      const schema = {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "Verified " + p.name,
+        "description": p.description || "Phone-verified " + p.name + " created on clean residential IP with recovery access and 7-day replacement guarantee.",
+        "brand": { "@type": "Brand", "name": "Pvadesk" },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": (+p.price).toFixed(2),
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Organization", "name": "Pvadesk.com" }
+        }
+      };
+      const scriptTag = document.createElement("script");
+      scriptTag.type = "application/ld+json";
+      scriptTag.textContent = JSON.stringify(schema);
+      document.head.appendChild(scriptTag);
+
+      const minQty = p.min_qty || 1;
+      const unitPrice = +p.price;
+
+      document.getElementById("app").innerHTML =
+        '<nav class="text-xs text-gray-400 mb-6 flex items-center gap-2">' +
+          '<a href="/" class="hover:text-white">Home</a><span>/</span>' +
+          '<a href="/#catalog" class="hover:text-white">' + (p.category || 'Accounts') + '</a><span>/</span>' +
+          '<span class="text-blue-400 font-semibold">' + p.name + '</span>' +
+        '</nav>' +
+        '<div class="grid md:grid-cols-12 gap-8 items-start">' +
+          '<div class="md:col-span-7 space-y-6">' +
+            '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-4">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold">' + (p.category || 'Verified Service') + '</span>' +
+                '<span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold">● In Stock & Ready</span>' +
+                '<span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold">★ 7-Day Warranty</span>' +
+              '</div>' +
+              '<h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">Buy Verified ' + p.name + '</h1>' +
+              '<p class="text-gray-300 text-sm sm:text-base leading-relaxed">' +
+                (p.description || 'Get fully phone-verified ' + p.name + ' registered manually using clean residential IPs and unique device profiles. Ideal for agencies, outreach teams, and developers who need stable, ready-to-use accounts without verification blocks.') +
+              '</p>' +
+              '<div class="pt-4 border-t border-gray-800">' +
+                '<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Included Specifications</h2>' +
+                '<ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-gray-200">' +
+                  '<li class="flex items-center gap-2">✅ Unique Phone & Email Verified</li>' +
+                  '<li class="flex items-center gap-2">✅ Clean Residential IP Origin</li>' +
+                  '<li class="flex items-center gap-2">✅ Full Recovery Access Included</li>' +
+                  '<li class="flex items-center gap-2">✅ Login-Tested Before Dispatch</li>' +
+                  '<li class="flex items-center gap-2">✅ 15–30 Min Telegram Delivery</li>' +
+                  '<li class="flex items-center gap-2">✅ 7-Day Free Replacement</li>' +
+                '</ul>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6">' +
+              '<h2 class="text-lg font-bold text-white mb-3">📦 Bulk Agency Pricing</h2>' +
+              '<div class="overflow-x-auto">' +
+                '<table class="w-full text-left text-sm">' +
+                  '<thead><tr class="border-b border-gray-800 text-gray-400 text-xs uppercase">' +
+                    '<th class="py-2">Order Volume</th><th class="py-2">Unit Rate</th><th class="py-2">Delivery Format</th>' +
+                  '</tr></thead>' +
+                  '<tbody class="divide-y divide-gray-800/60 text-gray-200">' +
+                    '<tr><td class="py-2.5 font-semibold">' + minQty + ' – 24 Accounts</td><td class="py-2.5 text-white font-bold">$' + unitPrice.toFixed(2) + ' / each</td><td class="py-2.5 text-xs text-gray-400">Instant Text / CSV</td></tr>' +
+                    '<tr><td class="py-2.5 font-semibold">25 – 99 Accounts</td><td class="py-2.5 text-emerald-400 font-bold">5% Off (Ask on TG)</td><td class="py-2.5 text-xs text-gray-400">Formatted Sheet + Notes</td></tr>' +
+                    '<tr><td class="py-2.5 font-semibold">100+ Accounts</td><td class="py-2.5 text-emerald-400 font-bold">10–15% Agency Rate</td><td class="py-2.5 text-xs text-gray-400">Priority Dedicated Batch</td></tr>' +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-3">' +
+              '<h2 class="text-lg font-bold text-white">Frequently Asked Questions about ' + p.name + '</h2>' +
+              '<details class="border-b border-gray-800 pb-3" open>' +
+                '<summary class="font-semibold text-sm text-white cursor-pointer">What format will I receive my ' + p.name + ' credentials in?</summary>' +
+                '<p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Credentials are delivered in a clean Login | Password | Recovery Email | 2FA/Notes format via encrypted Telegram or WhatsApp message.</p>' +
+              '</details>' +
+              '<details>' +
+                '<summary class="font-semibold text-sm text-white cursor-pointer">How should I log in safely to avoid security flags?</summary>' +
+                '<p class="text-xs text-gray-400 mt-1.5 leading-relaxed">We recommend logging in using a clean residential proxy or anti-detect browser profile matching the account region, and waiting 24–48 hours before changing recovery details.</p>' +
+              '</details>' +
+            '</div>' +
+          '</div>' +
+          '<div class="md:col-span-5 bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-4 sticky top-20">' +
+            '<div class="flex items-baseline justify-between border-b border-gray-800 pb-4">' +
+              '<div><div class="text-xs text-gray-400">Price Per Account</div><div class="text-3xl font-black text-white">$' + unitPrice.toFixed(2) + '</div></div>' +
+              '<span class="text-xs px-2.5 py-1 rounded bg-gray-800 text-gray-300">Min Qty: ' + minQty + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<label for="qtyInput" class="block text-xs font-semibold text-gray-400 uppercase mb-1">Select Quantity</label>' +
+              '<input id="qtyInput" type="number" min="' + minQty + '" value="' + minQty + '" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-bold" />' +
+            '</div>' +
+            '<div>' +
+              '<label for="netSelect" class="block text-xs font-semibold text-gray-400 uppercase mb-1">Payment Network</label>' +
+              '<select id="netSelect" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white">' +
+                '<option value="' + CONFIG.WALLET_TRC20 + '">USDT (TRC-20)</option>' +
+                '<option value="' + CONFIG.WALLET_BEP20 + '">USDT (BEP-20)</option>' +
+                '<option value="' + CONFIG.WALLET_BTC + '">Bitcoin (BTC)</option>' +
+                '<option value="' + CONFIG.WALLET_LTC + '">Litecoin (LTC)</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="bg-gray-900 border border-gray-800 rounded-xl p-3.5 space-y-2">' +
+              '<div class="flex justify-between text-xs"><span class="text-gray-400">Total Payable:</span><strong class="text-white text-sm">$<span id="totalPay">' + (unitPrice * minQty).toFixed(2) + '</span></strong></div>' +
+              '<code id="walletBox" class="block text-xs text-blue-400 break-all font-mono">' + CONFIG.WALLET_TRC20 + '</code>' +
+              '<button id="copyBtn" class="w-full py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold transition">Copy Wallet Address</button>' +
+            '</div>' +
+            '<div class="space-y-2 pt-2">' +
+              '<a id="tgOrder" href="#" target="_blank" class="block w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold text-center transition">Confirm Order on Telegram</a>' +
+              '<a id="waOrder" href="#" target="_blank" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold text-center transition">Confirm Order on WhatsApp</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const qtyInput = document.getElementById("qtyInput");
+      const netSelect = document.getElementById("netSelect");
+      const totalPay = document.getElementById("totalPay");
+      const walletBox = document.getElementById("walletBox");
+      const tgOrder = document.getElementById("tgOrder");
+      const waOrder = document.getElementById("waOrder");
+
+      function updateOrder() {
+        const q = Math.max(minQty, Math.floor(+qtyInput.value || minQty));
+        qtyInput.value = q;
+        const sum = (unitPrice * q).toFixed(2);
+        totalPay.textContent = sum;
+        walletBox.textContent = netSelect.value;
+        const netName = netSelect.options[netSelect.selectedIndex].text;
+        const text = "Hello Pvadesk, I want to order " + q + "x " + p.name + " (Total: $" + sum + " via " + netName + ").";
+        tgOrder.href = "https://t.me/" + CONFIG.TG_USER + "?text=" + encodeURIComponent(text);
+        waOrder.href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(text);
+      }
+
+      qtyInput.oninput = updateOrder;
+      netSelect.onchange = updateOrder;
+      document.getElementById("copyBtn").onclick = async () => {
+        await navigator.clipboard.writeText(walletBox.textContent);
+        document.getElementById("copyBtn").textContent = "✓ Copied!";
+        setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Wallet Address", 1500);
+      };
+      updateOrder();
+    }
+
+    renderProduct(FALLBACK_PRODUCTS);
+
+    fetch("/products.json?v=" + Date.now())
+      .then(r => r.ok ? r.json() : null)
       .then(products => {
-        const p = products.find(item => item.id === productId) || products[0];
-        if (!p) {
-          document.getElementById("app").innerHTML = '<div class="text-center py-20">Product not found. <a href="/" class="text-blue-400 underline">Return Home</a></div>';
-          return;
+        if (Array.isArray(products) && products.length > 0) {
+          renderProduct(products);
         }
-
-        document.title = "Buy Verified " + p.name + " — Instant Delivery & 7-Day Warranty | Pvadesk";
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc) {
-          metaDesc.setAttribute("content", "Order verified " + p.name + " at $" + (+p.price).toFixed(2) + " each. Clean residential IP, recovery email included, login tested, and 7-day replacement guarantee.");
-        }
-
-        const schema = {
-          "@context": "https://schema.org/",
-          "@type": "Product",
-          "name": "Verified " + p.name,
-          "description": p.description || "Phone-verified " + p.name + " created on clean residential IP with recovery access and 7-day replacement guarantee.",
-          "brand": { "@type": "Brand", "name": "Pvadesk" },
-          "offers": {
-            "@type": "Offer",
-            "priceCurrency": "USD",
-            "price": (+p.price).toFixed(2),
-            "availability": "https://schema.org/InStock",
-            "seller": { "@type": "Organization", "name": "Pvadesk.com" }
-          }
-        };
-        const scriptTag = document.createElement("script");
-        scriptTag.type = "application/ld+json";
-        scriptTag.textContent = JSON.stringify(schema);
-        document.head.appendChild(scriptTag);
-
-        const minQty = p.min_qty || 1;
-        const unitPrice = +p.price;
-
-        document.getElementById("app").innerHTML =
-          '<nav class="text-xs text-gray-400 mb-6 flex items-center gap-2">' +
-            '<a href="/" class="hover:text-white">Home</a><span>/</span>' +
-            '<a href="/#catalog" class="hover:text-white">' + (p.category || 'Accounts') + '</a><span>/</span>' +
-            '<span class="text-blue-400 font-semibold">' + p.name + '</span>' +
-          '</nav>' +
-          '<div class="grid md:grid-cols-12 gap-8 items-start">' +
-            '<div class="md:col-span-7 space-y-6">' +
-              '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 space-y-4">' +
-                '<div class="flex flex-wrap items-center gap-2">' +
-                  '<span class="px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-400 text-xs font-bold">' + (p.category || 'Verified Service') + '</span>' +
-                  '<span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold">● In Stock & Ready</span>' +
-                  '<span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold">★ 7-Day Warranty</span>' +
-                '</div>' +
-                '<h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">Buy Verified ' + p.name + '</h1>' +
-                '<p class="text-gray-300 text-sm sm:text-base leading-relaxed">' +
-                  (p.description || 'Get fully phone-verified ' + p.name + ' registered manually using clean residential IPs and unique device profiles. Ideal for agencies, outreach teams, and developers who need stable, ready-to-use accounts without verification blocks.') +
-                '</p>' +
-                '<div class="pt-4 border-t border-gray-800">' +
-                  '<h2 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Included Specifications</h2>' +
-                  '<ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-gray-200">' +
-                    '<li class="flex items-center gap-2">✅ Unique Phone & Email Verified</li>' +
-                    '<li class="flex items-center gap-2">✅ Clean Residential IP Origin</li>' +
-                    '<li class="flex items-center gap-2">✅ Full Recovery Access Included</li>' +
-                    '<li class="flex items-center gap-2">✅ Login-Tested Before Dispatch</li>' +
-                    '<li class="flex items-center gap-2">✅ 15–30 Min Telegram Delivery</li>' +
-                    '<li class="flex items-center gap-2">✅ 7-Day Free Replacement</li>' +
-                  '</ul>' +
-                '</div>' +
-              '</div>' +
-              '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6">' +
-                '<h2 class="text-lg font-bold text-white mb-3">📦 Bulk Agency Pricing</h2>' +
-                '<div class="overflow-x-auto">' +
-                  '<table class="w-full text-left text-sm">' +
-                    '<thead><tr class="border-b border-gray-800 text-gray-400 text-xs uppercase">' +
-                      '<th class="py-2">Order Volume</th><th class="py-2">Unit Rate</th><th class="py-2">Delivery Format</th>' +
-                    '</tr></thead>' +
-                    '<tbody class="divide-y divide-gray-800/60 text-gray-200">' +
-                      '<tr><td class="py-2.5 font-semibold">' + minQty + ' – 24 Accounts</td><td class="py-2.5 text-white font-bold">$' + unitPrice.toFixed(2) + ' / each</td><td class="py-2.5 text-xs text-gray-400">Instant Text / CSV</td></tr>' +
-                      '<tr><td class="py-2.5 font-semibold">25 – 99 Accounts</td><td class="py-2.5 text-emerald-400 font-bold">5% Off (Ask on TG)</td><td class="py-2.5 text-xs text-gray-400">Formatted Sheet + Notes</td></tr>' +
-                      '<tr><td class="py-2.5 font-semibold">100+ Accounts</td><td class="py-2.5 text-emerald-400 font-bold">10–15% Agency Rate</td><td class="py-2.5 text-xs text-gray-400">Priority Dedicated Batch</td></tr>' +
-                    '</tbody>' +
-                  '</table>' +
-                '</div>' +
-              '</div>' +
-              '<div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-3">' +
-                '<h2 class="text-lg font-bold text-white">Frequently Asked Questions about ' + p.name + '</h2>' +
-                '<details class="border-b border-gray-800 pb-3" open>' +
-                  '<summary class="font-semibold text-sm text-white cursor-pointer">What format will I receive my ' + p.name + ' credentials in?</summary>' +
-                  '<p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Credentials are delivered in a clean Login | Password | Recovery Email | 2FA/Notes format via encrypted Telegram or WhatsApp message.</p>' +
-                '</details>' +
-                '<details>' +
-                  '<summary class="font-semibold text-sm text-white cursor-pointer">How should I log in safely to avoid security flags?</summary>' +
-                  '<p class="text-xs text-gray-400 mt-1.5 leading-relaxed">We recommend logging in using a clean residential proxy or anti-detect browser profile matching the account region, and waiting 24–48 hours before changing recovery details.</p>' +
-                '</details>' +
-              '</div>' +
-            '</div>' +
-            '<div class="md:col-span-5 bg-[#111827] border border-gray-800 rounded-2xl p-6 space-y-4 sticky top-20">' +
-              '<div class="flex items-baseline justify-between border-b border-gray-800 pb-4">' +
-                '<div><div class="text-xs text-gray-400">Price Per Account</div><div class="text-3xl font-black text-white">$' + unitPrice.toFixed(2) + '</div></div>' +
-                '<span class="text-xs px-2.5 py-1 rounded bg-gray-800 text-gray-300">Min Qty: ' + minQty + '</span>' +
-              '</div>' +
-              '<div>' +
-                '<label for="qtyInput" class="block text-xs font-semibold text-gray-400 uppercase mb-1">Select Quantity</label>' +
-                '<input id="qtyInput" type="number" min="' + minQty + '" value="' + minQty + '" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white font-bold" />' +
-              '</div>' +
-              '<div>' +
-                '<label for="netSelect" class="block text-xs font-semibold text-gray-400 uppercase mb-1">Payment Network</label>' +
-                '<select id="netSelect" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white">' +
-                  '<option value="' + CONFIG.WALLET_TRC20 + '">USDT (TRC-20)</option>' +
-                  '<option value="' + CONFIG.WALLET_BEP20 + '">USDT (BEP-20)</option>' +
-                  '<option value="' + CONFIG.WALLET_BTC + '">Bitcoin (BTC)</option>' +
-                  '<option value="' + CONFIG.WALLET_LTC + '">Litecoin (LTC)</option>' +
-                '</select>' +
-              '</div>' +
-              '<div class="bg-gray-900 border border-gray-800 rounded-xl p-3.5 space-y-2">' +
-                '<div class="flex justify-between text-xs"><span class="text-gray-400">Total Payable:</span><strong class="text-white text-sm">$<span id="totalPay">' + (unitPrice * minQty).toFixed(2) + '</span></strong></div>' +
-                '<code id="walletBox" class="block text-xs text-blue-400 break-all font-mono">' + CONFIG.WALLET_TRC20 + '</code>' +
-                '<button id="copyBtn" class="w-full py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold transition">Copy Wallet Address</button>' +
-              '</div>' +
-              '<div class="space-y-2 pt-2">' +
-                '<a id="tgOrder" href="#" target="_blank" class="block w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold text-center transition">Confirm Order on Telegram</a>' +
-                '<a id="waOrder" href="#" target="_blank" class="block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold text-center transition">Confirm Order on WhatsApp</a>' +
-              '</div>' +
-            '</div>' +
-          '</div>';
-
-        const qtyInput = document.getElementById("qtyInput");
-        const netSelect = document.getElementById("netSelect");
-        const totalPay = document.getElementById("totalPay");
-        const walletBox = document.getElementById("walletBox");
-        const tgOrder = document.getElementById("tgOrder");
-        const waOrder = document.getElementById("waOrder");
-
-        function updateOrder() {
-          const q = Math.max(minQty, Math.floor(+qtyInput.value || minQty));
-          qtyInput.value = q;
-          const sum = (unitPrice * q).toFixed(2);
-          totalPay.textContent = sum;
-          walletBox.textContent = netSelect.value;
-          const netName = netSelect.options[netSelect.selectedIndex].text;
-          const text = "Hello Pvadesk, I want to order " + q + "x " + p.name + " (Total: $" + sum + " via " + netName + ").";
-          tgOrder.href = "https://t.me/" + CONFIG.TG_USER + "?text=" + encodeURIComponent(text);
-          waOrder.href = "https://wa.me/" + CONFIG.WA_NUMBER + "?text=" + encodeURIComponent(text);
-        }
-
-        qtyInput.oninput = updateOrder;
-        netSelect.onchange = updateOrder;
-        document.getElementById("copyBtn").onclick = async () => {
-          await navigator.clipboard.writeText(walletBox.textContent);
-          document.getElementById("copyBtn").textContent = "✓ Copied!";
-          setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Wallet Address", 1500);
-        };
-        updateOrder();
-      });
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
