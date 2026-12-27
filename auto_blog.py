@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 KEY = os.environ["GEMINI_API_KEY"]
 SITE = "https://pvadesk.com"
-MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"
+MODEL = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
 TAGS = {"h2","h3","p","ul","ol","li","table","thead","tbody","tr","th","td","code","pre","strong","em","aside"}
 
 class Clean(HTMLParser):
