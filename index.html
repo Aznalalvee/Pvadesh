@@ -79,5 +79,26 @@ $("#proof").textContent=CONFIG.PROOF;links();
 fetch("products.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{P=d;grid();draw();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 $("#qs").innerHTML=P.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");$("#qs").onchange=()=>quick(true);$("#qq").oninput=()=>quick();$("#qq").onchange=e=>{e.target.value=clamp(e.target.value,get($("#qs").value))};$("#qa").onclick=()=>add($("#qs").value,$("#qq").value);quick(true)})
 .catch(()=>$("#grid").textContent="Services could not load. Serve this folder from a web server with products.json beside index.html.");
+</script><script>
+fetch('/rotation_config.json?v=' + Date.now())
+  .then(r => r.json())
+  .then(cfg => {
+    const posts = (cfg.published || []).slice().reverse();
+    if (!posts.length) return;
+    const headings = Array.from(document.querySelectorAll('h2'));
+    const blogH2 = headings.find(h => /latest technical guides/i.test(h.textContent));
+    if (!blogH2) return;
+    blogH2.textContent = `Latest technical guides (${posts.length} Auto-Published)`;
+    const container = blogH2.nextElementSibling;
+    if (container) {
+      container.innerHTML = posts.map(p => {
+        const href = p.url || (p.slug ? `/blog/${p.slug}.html` : '#');
+        const dateStr = p.date || p.published_at || '';
+        return `<a href="${href}" class="box p-4 block hover:opacity-90 transition"><h3 class="font-bold">${p.title || p.slug}</h3>${dateStr ? `<p class="text-xs mute mt-1">${dateStr}</p>` : ''}${p.summary ? `<p class="text-sm mute mt-1">${p.summary}</p>` : ''}</a>`;
+      }).join('');
+    }
+  })
+  .catch(() => {});
 </script>
+
 </body></html>
