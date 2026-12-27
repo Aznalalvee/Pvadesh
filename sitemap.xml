@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://pvadesk.com/</loc></url>
-  <url><loc>https://pvadesk.com/blog/gmail-spf-alignment-failures</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://pvadesk.com/blog/gmail-dkim-key-setup-in-google-admin</loc><lastmod>2026-12-27</lastmod></url>
+<urlset xmlns="http://sitemaps.org">
+  <url><loc>https://pvadesk.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-gmail-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-google-voice-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-yahoo-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-outlook-hotmail-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-facebook-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-instagram-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-twitter-x-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-linkedin-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-tiktok-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-snapchat-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-youtube-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-pinterest-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-telegram-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-github-student-developer-pack/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-reddit-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-discord-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-apple-developer-enterprise-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-shopify-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-airbnb-host-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-twilio-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-telnyx-accounts/</loc><priority>0.8</priority></url>
+  <url><loc>https://pvadesk.com/products/buy-indeed-employer-accounts/</loc><priority>0.8</priority></url>
 </urlset>
