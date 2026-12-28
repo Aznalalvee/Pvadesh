@@ -1,6 +1,6 @@
 {
-  "current_day_index": 0,
-  "last_run_date": "2026-12-27",
+  "current_day_index": 1,
+  "last_run_date": "2026-12-28",
   "published": [
     {
       "product_id": 1,
@@ -19,6 +19,12 @@
       "topic": "DMARC report reading",
       "slug": "gmail-dmarc-report-reading",
       "date": "2026-12-27"
+    },
+    {
+      "product_id": 17,
+      "topic": "Program eligibility and enrollment",
+      "slug": "apple-enterprise-program-eligibility-and-enrollment",
+      "date": "2026-12-28"
     }
   ],
   "rotation": [
