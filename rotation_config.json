@@ -37,6 +37,12 @@
       "topic": "A2P 10DLC registration rejections",
       "slug": "twilio-a2p-10dlc-registration-rejections",
       "date": "2026-12-29"
+    },
+    {
+      "product_id": 20,
+      "topic": "Error 30007 message filtering",
+      "slug": "twilio-error-30007-message-filtering",
+      "date": "2026-12-29"
     }
   ],
   "rotation": [
