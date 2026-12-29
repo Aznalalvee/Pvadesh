@@ -1,6 +1,6 @@
 {
-  "current_day_index": 1,
-  "last_run_date": "2026-12-28",
+  "current_day_index": 2,
+  "last_run_date": "2026-12-29",
   "published": [
     {
       "product_id": 1,
@@ -31,6 +31,12 @@
       "topic": "Distribution certificate renewal",
       "slug": "apple-enterprise-distribution-certificate-renewal",
       "date": "2026-12-28"
+    },
+    {
+      "product_id": 20,
+      "topic": "A2P 10DLC registration rejections",
+      "slug": "twilio-a2p-10dlc-registration-rejections",
+      "date": "2026-12-29"
     }
   ],
   "rotation": [
