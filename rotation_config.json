@@ -49,6 +49,12 @@
       "topic": "Custom domain DNS errors",
       "slug": "shopify-custom-domain-dns-errors",
       "date": "2026-12-30"
+    },
+    {
+      "product_id": 18,
+      "topic": "Checkout customization limits",
+      "slug": "shopify-checkout-customization-limits",
+      "date": "2026-12-30"
     }
   ],
   "rotation": [

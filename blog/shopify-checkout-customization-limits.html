@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify: Checkout customization limits | Pvadesk.com</title>
+<meta name="description" content="Technical troubleshooting guide: Shopify: Checkout customization limits.">
+<link rel="canonical" href="https://pvadesk.com/blog/shopify-checkout-customization-limits">
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui;max-width:44rem;margin:auto;padding:1.5rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #888;padding:.5rem}aside{border:1px solid #888;padding:1rem;border-radius:8px;margin-bottom:1.5rem}</style>
+</head><body><p><a href="/">&larr; Back to Pvadesk.com</a></p><h1>Shopify: Checkout customization limits</h1><aside><h2>Quick Summary</h2><p>Shopify checkout customization limits depend heavily on your store's plan and architecture. While Shopify Plus merchants can modify the <code>checkout.liquid</code> file and utilize Checkout Extensibility, standard Shopify plans are restricted to branding adjustments, script injections via settings, and strict app-based extensions. This guide outlines exact configuration paths, security protocols, API verification rules, and troubleshooting procedures for self-managed digital workspaces as of late 2026.</p></aside>
+
+<h2>1. Plan-Based Customization Limits and Architecture</h2>
+<p>Understanding what you can and cannot alter in your checkout workflow prevents wasted development hours. Standard plans prioritize security and stability by locking down core codebases, while Shopify Plus introduces modular extensions.</p>
+<table>
+<thead>
+<tr>
+<th>Feature / Area</th>
+<th>Standard Shopify Plans</th>
+<th>Shopify Plus Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branding &amp; Styling</td>
+<td>Theme Editor (Fonts, colors, logo)</td>
+<td>Theme Editor + Checkout Extensibility UI</td>
+</tr>
+<tr>
+<td>Custom Code (JS / Liquid)</td>
+<td>Restricted to <code>checkout.liquid</code> (Deprecated) / Script Editor</td>
+<td>Web Pixels API, Checkout Extensibility Functions</td>
+</tr>
+<tr>
+<td>Payment Gateways</td>
+<td>Shopify Payments &amp; Approved Third-Party APIs</td>
+<td>Checkout Extensibility, Custom Payment Apps</td>
+</tr>
+<tr>
+<td>Shipping &amp; Validation</td>
+<td>Basic Shipping Profiles &amp; Shopify Functions</td>
+<td>Advanced Shopify Functions (Checkout &amp; Cart)</td>
+</tr>
+</tbody>
+</table>
+
+<h2>2. Exact Settings Paths and Configuration</h2>
+<p>Navigating the Shopify admin to modify checkout parameters requires precise routing. Depending on whether you are adjusting basic aesthetics or backend logic, use the following operational paths:</p>
+<ul>
+<li><strong>Visual Branding:</strong> Navigate to <code>Online Store</code> &gt; <code>Themes</code> &gt; Click <code>Customize</code> on your active theme. In the top dropdown menu of the theme editor, select <code>Checkout</code> to access background colors, button radiuses, and logo placement.</li>
+<li><strong>Post-Purchase Pages:</strong> Go to <code>Settings</code> &gt; <code>Checkout</code> &gt; Scroll to the <strong>Post-purchase page</strong> section to assign an app that displays offers immediately after payment authorization.</li>
+<li><strong>Customer Accounts Settings:</strong> Go to <code>Settings</code> &gt; <code>Customer accounts</code> to toggle between classic accounts and the newer, passwordless sign-in experience which impacts checkout login behaviors.</li>
+<li><strong>Checkout Scripts / Functions:</strong> Go to <code>Settings</code> &gt; <code>Checkout</code> &gt; Scroll to <strong>Functions</strong> to manage backend logic extensions that control line-item discounts and delivery customizations.</li>
+</ul>
+
+<h2>3. Security Setup and Compliance Tips</h2>
+<p>Because the checkout handles sensitive payment data, Shopify enforces rigid security perimeters. Maintaining compliance with PCI-DSS guidelines requires adherence to specific protocols:</p>
+<ol>
+<li><strong>Never Inject Raw Scripts:</strong> Do not attempt to embed raw JavaScript directly into the checkout branding fields. Use the <strong>Web Pixels API</strong> via <code>Settings</code> &gt; <code>Customer events</code> to safely track analytics in a sandboxed iframe.</li>
+<li><strong>Enforce TLS and Domain Security:</strong> Ensure your primary domain uses strict HTTPS enforcement via <code>Settings</code> &gt; <code>Domains</code> to prevent mixed-content blocking during checkout script execution.</li>
+<li><strong>Scoped API Access:</strong> When building private custom apps for checkout extensions, grant only the minimum required access scopes (e.g., read-only for products, write for checkouts) to minimize vulnerability exposure.</li>
+</ol>
+
+<h2>4. Verification Rules and Data Integrity</h2>
+<p>Customizations must pass strict validation checks before they go live. Shopify automatically tests custom UI extensions against core performance and accessibility benchmarks.</p>
+<ul>
+<li><strong>Payload Size Limits:</strong> Checkout extension scripts must load quickly. Shopify enforces strict size limits on Web Pixel and Checkout Extension bundles to ensure mobile load speeds remain optimal.</li>
+<li><strong>Checkout Extensibility Validation:</strong> When deploying code via Shopify CLI, the system runs automated pre-flight checks. If your app attempts to modify immutable fields (such as final tax calculations or gateway tokens outside approved APIs), deployment fails automatically.</li>
+<li><strong>Sandbox Testing:</strong> Always test customizations using Shopify's Bogus Gateway or test mode credentials. Live testing using real payment cards for minor tweaks can trigger automated fraud prevention holds.</li>
+</ul>
+
+<h2>5. Troubleshooting Common Checkout Errors</h2>
+<p>When modifications cause friction or outright breakage in the checkout funnel, systematic diagnosis resolves the issue quickly without disrupting revenue flow.</p>
+<ol>
+<li><strong>Checkout Loading Infinite Spinner:</strong> 
+<p><em>Cause:</em> A failing third-party pixel or an asynchronous script error in a custom checkout extension.<br>
+<em>Solution:</em> Navigate to <code>Settings</code> &gt; <code>Customer events</code>, temporarily deactivate recently added custom pixels, clear browser cache, and re-test in an incognito window.</p>
+</li>
+<li><strong>Disappearing Discount Codes:</strong> 
+<p><em>Cause:</em> Conflicts between a newly deployed Shopify Function and native discount logic.<br>
+<em>Solution:</em> Go to <code>Discounts</code> in your admin, review priority rules, and inspect the console logs of your custom Checkout Function via the Shopify CLI development server.</p>
+</li>
+<li><strong>Styling Inconsistencies on Mobile:</strong> 
+<p><em>Cause:</em> Hardcoded CSS units or overlapping elements in the Checkout Extensibility editor.<br>
+<em>Solution:</em> Return to <code>Online Store</code> &gt; <code>Themes</code> &gt; <code>Customize</code> &gt; <code>Checkout</code>, verify that typography and spacing utilize relative units, and test layout switching between desktop and mobile viewport previews.</p>
+</li>
+</ol>
+<hr><p>Need setup or workspace assistance? Visit <a href="/">Pvadesk.com</a>.</p></body></html>
