@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify: Custom domain DNS errors | Pvadesk.com</title>
+<meta name="description" content="Technical troubleshooting guide: Shopify: Custom domain DNS errors.">
+<link rel="canonical" href="https://pvadesk.com/blog/shopify-custom-domain-dns-errors">
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui;max-width:44rem;margin:auto;padding:1.5rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #888;padding:.5rem}aside{border:1px solid #888;padding:1rem;border-radius:8px;margin-bottom:1.5rem}</style>
+</head><body><p><a href="/">&larr; Back to Pvadesk.com</a></p><h1>Shopify: Custom domain DNS errors</h1><aside><h2>Quick Summary</h2><p>Managing custom domains on Shopify often results in DNS misconfigurations due to missing or conflicting records. This guide covers exact navigation paths, required A and CNAME configurations, SSL provisioning workflows, and step-by-step troubleshooting protocols to resolve connection errors safely and efficiently for your digital workspace.</p></aside>
+
+<h2>Understanding Shopify DNS Architecture</h2>
+
+<p>When connecting a third-party domain to Shopify, your DNS provider (such as GoDaddy, Cloudflare, or Namecheap) must point traffic to Shopify's servers. Shopify uses an anycast network to route traffic globally. Two primary record types govern this connection: an <strong>A record</strong> pointing your root domain (e.g., <code>example.com</code>) to Shopify’s static IPv4 address, and a <strong>CNAME record</strong> pointing your subdomain (e.g., <code>www.example.com</code>) to your Shopify-hosted domain alias.</p>
+
+<p>DNS changes do not happen instantly. Global propagation typically takes anywhere from 2 minutes up to 48 hours, depending on your DNS provider's Time to Live (TTL) settings. During this propagation window, Shopify's dashboard may display transient warnings.</p>
+
+<h2>Exact Navigation Paths and Setup</h2>
+
+<p>To initiate or troubleshoot a domain connection within your Shopify account, follow this exact settings path:</p>
+
+<ol>
+<li>Log in to your Shopify admin dashboard.</li>
+<li>Navigate to <strong>Settings</strong> in the bottom-left corner.</li>
+<li>Click on <strong>Domains</strong>.</li>
+<li>Select the domain you want to configure or click <strong>Connect existing domain</strong>.</li>
+</ol>
+
+<p>Inside your external DNS manager, you must maintain precise record configurations to satisfy Shopify's automated checks.</p>
+
+<table>
+<thead>
+<tr>
+<th>Record Type</th>
+<th>Host / Name</th>
+<th>Target / Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>@</code> (or blank)</td>
+<td><code>23.227.38.65</code></td>
+<td>Points the root domain to Shopify</td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td><code>www</code></td>
+<td><code>shops.myshopify.com</code></td>
+<td>Points the subdomain; replace with your exact store target if specified</td>
+</tr>
+<tr>
+<td>TXT</td>
+<td><code>_shopify_challenge</code></td>
+<td>Provided by Shopify</td>
+<td>Optional ownership verification token</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Required Security Setup and SSL Configuration</h2>
+
+<p>Modern web security mandates HTTPS encryption. Shopify automatically provisions free SSL certificates for all connected domains using Let's Encrypt once the DNS records are correctly verified.</p>
+
+<ul>
+<li><strong>CAA Records:</strong> If your DNS provider uses Certificate Authority Authorization (CAA) records, ensure you add records allowing <code>letsencrypt.org</code>, otherwise SSL provisioning will fail.</li>
+<li><strong>DNSSEC:</strong> If you enable DNSSEC (DNS Security Extensions) at your domain registrar, ensure you update the DS records properly if you ever transfer your domain name or change nameservers.</li>
+<li><strong>HSTS:</strong> Shopify enables HTTP Strict Transport Security (HSTS) automatically for connected domains to prevent protocol downgrade attacks.</li>
+</ul>
+
+<h2>Verification Rules and Common Error Messages</h2>
+
+<p>Shopify runs automated validation checks against your domain configuration. Understanding specific error strings helps diagnose root causes quickly.</p>
+
+<h3>1. "A Record Points Incorrectly"</h3>
+<p>This error occurs when your root domain's A record points to an IP address other than <code>23.227.38.65</code>. Review your DNS panel to ensure no legacy hosting IP addresses remain. If you have multiple A records for the root, delete all of them except the Shopify IP.</p>
+
+<h3>2. "Conflicting CNAME Records"</h3>
+<p>DNS standards prohibit combining a CNAME record with other records on the same name. If you attempt to place a CNAME record on the root domain (<code>@</code>), most DNS managers will throw an error or break your setup. Always use an A record for the root domain and a CNAME record strictly for the <code>www</code> subdomain.</p>
+
+<h3>3. "SSL Pending"</h3>
+<p>If your DNS records are correct but SSL remains pending for more than 48 hours, check for CAA record blocks, conflicting CAA entries, or lingering CAA constraints from previous hosting providers.</p>
+
+<h2>Step-by-Step Troubleshooting Protocol</h2>
+
+<p>When an unexpected DNS error disrupts your digital workspace, execute the following diagnostic sequence systematically:</p>
+
+<ol>
+<li><strong>Audit Existing Records:</strong> Log into your domain registrar's DNS manager. Look for duplicate A records, conflicting TXT records, or accidental proxy configurations (such as Cloudflare's orange cloud). For initial connection, disable proxying and set records to "DNS only" or grey cloud.</li>
+<li><strong>Verify Propagation:</strong> Use a command-line tool or public lookup utility (such as <code>dig</code> or online DNS checkers) to query global nameservers. Run <code>dig A yourdomain.com</code> and verify that the returned IP is <code>23.227.38.65</code>.</li>
+<li><strong>Clear Local Cache:</strong> Stale local DNS caches can trick you into thinking a fix hasn't worked. Flush your local DNS cache using <code>ipconfig /flushdns</code> (Windows) or <code>sudo dscacheutil -flushcache</code> (macOS).</li>
+<li><strong>Disconnect and Reconnect:</strong> In your Shopify admin under <strong>Settings &gt; Domains</strong>, click on the problematic domain and select <strong>Remove domain</strong>. Wait 5 minutes, then click <strong>Connect existing domain</strong> and re-enter your domain name to force Shopify's verification engine to re-scan the zone.</li>
+<li><strong>Contact Support:</strong> If all records match the required values, propagation has exceeded 48 hours, and automated verification continues to fail, contact Shopify Support with a screenshot of your DNS management panel.</li>
+</ol>
+<hr><p>Need setup or workspace assistance? Visit <a href="/">Pvadesk.com</a>.</p></body></html>
