@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub: OAuth app redirect mismatch | Pvadesk.com</title>
+<meta name="description" content="Technical troubleshooting guide: GitHub: OAuth app redirect mismatch.">
+<link rel="canonical" href="https://pvadesk.com/blog/github-oauth-app-redirect-mismatch">
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui;max-width:44rem;margin:auto;padding:1.5rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #888;padding:.5rem}aside{border:1px solid #888;padding:1rem;border-radius:8px;margin-bottom:1.5rem}</style>
+</head><body><p><a href="/">&larr; Back to Pvadesk.com</a></p><h1>GitHub: OAuth app redirect mismatch</h1><aside><h2>Quick Summary</h2><p>The "redirect_uri mismatch" error in GitHub OAuth apps occurs when the callback URL sent in an authorization request does not match the URL strictly configured in the application settings. This guide covers exact navigation paths, strict URL validation rules, security hygiene, and precise troubleshooting steps to resolve the mismatch in personal and workspace environments.</p></aside>
+
+<h2>Understanding the GitHub OAuth Redirect Mismatch</h2>
+<p>When building integrations, scripts, or managing workspace tools that authenticate via GitHub, developers frequently encounter the <code>redirect_uri mismatch</code> error. GitHub enforces strict validation policies on OAuth application callback URLs to prevent token interception and unauthorized access. Understanding these validation rules ensures secure and reliable authentication flows.</p>
+
+<h2>Exact Navigation Paths for App Settings</h2>
+<p>Managing your OAuth apps requires navigating specific paths within your personal account or organization workspace depending on how the application was registered.</p>
+<ul>
+  <li><strong>Personal Account Apps:</strong> Click your profile photo in the top-right corner of GitHub, select <strong>Settings</strong>, scroll down to the bottom of the left sidebar and click <strong>Developer settings</strong>, then select <strong>OAuth Apps</strong>.</li>
+  <li><strong>Organization Workspace Apps:</strong> Navigate to your organization profile page, click <strong>Settings</strong>, select <strong>Developer settings</strong> in the left sidebar, and then click <strong>OAuth Apps</strong>. (Note: Organization-owned apps require organization owner approval for access).</li>
+</ul>
+
+<h2>Strict Verification Rules and URL Matching</h2>
+<p>GitHub enforces exact substring and structural matching for callback URLs. Unlike some providers that allow wildcard domains or flexible subpaths, GitHub's security implementation requires a precise match.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Valid Example</th>
+      <th>Invalid Example</th>
+      <th>Reason for Failure</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Protocol</td>
+      <td><code>https://example.com/callback</code></td>
+      <td><code>http://example.com/callback</code></td>
+      <td>HTTP is rejected for production; must use HTTPS (except localhost).</td>
+    </tr>
+    <tr>
+      <td>Subdomain</td>
+      <td><code>https://app.example.com/auth</code></td>
+      <td><code>https://example.com/auth</code></td>
+      <td>Subdomains must match identically; they are not interchangeable.</td>
+    </tr>
+    <tr>
+      <td>Port Number</td>
+      <td><code>http://localhost:3000/api</code></td>
+      <td><code>http://localhost:4000/api</code></td>
+      <td>Ports are treated as part of the strict string match.</td>
+    </tr>
+    <tr>
+      <td>Trailing Slash</td>
+      <td><code>https://example.com/cb</code> (No slash sent)</td>
+      <td><code>https://example.com/cb/</code></td>
+      <td>A trailing slash alters the string path and triggers a mismatch.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Security Setup Tips for Workspaces</h2>
+<p>Proper workspace hygiene minimizes the risk of token leaks and configuration drift. Implement these security practices when managing OAuth applications:</p>
+<ol>
+  <li><strong>Isolate Production and Development:</strong> Never use a production OAuth app for local testing. Register separate applications for <code>Development</code>, <code>Staging</code>, and <code>Production</code> to isolate callback endpoints.</li>
+  <li><strong>Localhost Exception Handling:</strong> GitHub permits <code>http://localhost</code> and <code>http://127.0.0.1</code> with custom ports for local development. Always ensure your local environment variables dynamically point to the correct port (e.g., <code>3000</code> or <code>8080</code>).</li>
+  <li><strong>Principle of Least Privilege:</strong> Request only the repository, user, or workflow scopes necessary for your workspace tool to function. Avoid requesting broad admin or org-level scopes unless strictly required.</li>
+  <li><strong>Secret Rotation:</strong> Periodically generate new client secrets in your app settings dashboard and update your environment secrets manager to maintain workspace security.</li>
+</ol>
+
+<h2>Step-by-Step Troubleshooting Guide</h2>
+<p>If your workspace users or automated scripts encounter the redirect mismatch error, follow this systematic troubleshooting sequence:</p>
+
+<h3>1. Inspect the Outgoing Request URL</h3>
+<p>Examine the network tab in your browser or server logs to capture the exact authorization URL being sent to GitHub. Look closely at the <code>redirect_uri</code> query parameter. Ensure it is properly URL-encoded (e.g., colons encoded as <code>%3A</code> and slashes as <code>%2F</code>).</p>
+
+<h3>2. Cross-Verify Dashboard Configuration</h3>
+<p>Navigate to your app settings using the paths outlined above. Compare the <strong>Authorization callback URL</strong> field character-by-character with the <code>redirect_uri</code> parameter found in step one. Pay close attention to hidden trailing spaces, HTTP vs. HTTPS discrepancies, and missing port numbers.</p>
+
+<h3>3. Check Environment Variable Injection</h3>
+<p>In modern workspace deployments (such as Vercel, Docker, or GitHub Actions), callback URLs are often injected via environment variables (e.g., <code>NEXT_PUBLIC_AUTH_CALLBACK_URL</code> or <code>OAUTH_REDIRECT_URI</code>). Ensure that your deployment platform has correctly populated these variables and that fallback values are not defaulting to a stale staging URL.</p>
+
+<h3>4. Verify App Ownership and Scope</h3>
+<p>If you recently transferred an app between a personal account and an organization workspace, webhook targets and authorization endpoints may have updated. Re-verify that the client ID being used in your application code matches the active client ID in the corresponding developer settings page.</p>
+
+<h3>5. Clear Caches and Test Clean Sessions</h3>
+<p>Sometimes browser caching or stale session states retain old authentication redirects. Perform a hard refresh, clear application site data, or test the flow in an incognito window to verify that the corrected callback URL propagates successfully.</p>
+<hr><p>Need setup or workspace assistance? Visit <a href="/">Pvadesk.com</a>.</p></body></html>

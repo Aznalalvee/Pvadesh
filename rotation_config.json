@@ -67,6 +67,12 @@
       "topic": "Fine-grained personal access tokens",
       "slug": "github-fine-grained-personal-access-tokens",
       "date": "2026-12-31"
+    },
+    {
+      "product_id": 13,
+      "topic": "OAuth app redirect mismatch",
+      "slug": "github-oauth-app-redirect-mismatch",
+      "date": "2026-12-31"
     }
   ],
   "rotation": [
