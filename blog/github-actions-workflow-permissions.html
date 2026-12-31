@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>GitHub: Actions workflow permissions | Pvadesk.com</title>
+<meta name="description" content="Technical troubleshooting guide: GitHub: Actions workflow permissions.">
+<link rel="canonical" href="https://pvadesk.com/blog/github-actions-workflow-permissions">
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui;max-width:44rem;margin:auto;padding:1.5rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #888;padding:.5rem}aside{border:1px solid #888;padding:1rem;border-radius:8px;margin-bottom:1.5rem}</style>
+</head><body><p><a href="/">&larr; Back to Pvadesk.com</a></p><h1>GitHub: Actions workflow permissions</h1><aside><h2>Quick Summary</h2>GitHub Actions workflow permissions dictate what read and write capabilities your automation scripts possess when interacting with your repositories, organization settings, and external cloud environments. Properly configuring default scopes, restricting GITHUB_TOKEN powers, and implementing OIDC federation prevents supply chain attacks and unauthorized data exfiltration within your digital workspace.</aside>
+
+<h2>Introduction to Workflow Permissions</h2>
+<p>GitHub Actions automates your software development lifecycle, but every workflow execution inherently carries security risks. When a workflow triggers, GitHub generates a unique <code>GITHUB_TOKEN</code> secret to authenticate API requests. If workflow permissions are configured too broadly, a compromised dependency or malicious pull request could exploit this token to modify repository contents, tamper with package registries, or leak sensitive repository metadata.</p>
+<p>Managing these permissions effectively requires balancing developer velocity with the principle of least privilege. By default, GitHub allows administrators to define whether workflows have read-only or read/write access at the repository level, while also providing granular controls for pull requests originating from forks.</p>
+
+<h2>Exact Settings Paths and Configuration</h2>
+<p>Configuring workflow permissions correctly requires navigating both repository-level and organization-level dashboards within GitHub. Depending on whether you manage a personal account or a centralized organization workspace, the paths differ slightly.</p>
+<h3>Repository-Level Settings</h3>
+<ol>
+<li>Navigate to your target repository on GitHub.</li>
+<li>Click the <strong>Settings</strong> tab in the upper horizontal menu.</li>
+<li>In the left sidebar, expand the <strong>Code and automation</strong> section and click <strong>Actions</strong> > <strong>General</strong>.</li>
+<li>Scroll down to the <strong>Workflow permissions</strong> section.</li>
+<li>Choose between <strong>Read and write permissions</strong> or <strong>Read repository contents and packages permissions</strong>.</li>
+<li>Check or uncheck the box labeled <strong>Allow GitHub Actions to create and approve pull requests</strong> depending on your automation requirements.</li>
+<li>Click <strong>Save</strong> at the bottom of the section.</li>
+</ol>
+<h3>Organization-Level Settings</h3>
+<ol>
+<li>Navigate to your organization profile page and click <strong>Settings</strong>.</li>
+<li>In the left sidebar, expand <strong>Actions</strong> and select <strong>General</strong>.</li>
+<li>Locate the <strong>Actions permissions</strong> and <strong>Workflow permissions</strong> blocks.</li>
+<li>Enforce baseline policies across all repositories by restricting default token access to read-only, or by blocking non-internal actions entirely.</li>
+</ol>
+
+<h2>Comparison of Permission Scopes</h2>
+<p>Understanding the exact boundaries of each permission scope ensures your workflows operate securely without unnecessary administrative elevation.</p>
+<table>
+<thead>
+<tr>
+<th>Permission Setting</th>
+<th>Read Scope Capabilities</th>
+<th>Write Scope Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Read-only (Default)</strong></td>
+<td>Clone repository, fetch commits, read packages, access metadata.</td>
+<td>None. API requests to alter code or tags will fail.</td>
+</tr>
+<tr>
+<td><strong>Read and write</strong></td>
+<td>Clone repository, fetch commits, read packages, access metadata.</td>
+<td>Push commits, create releases, modify packages, manage issues and PRs.</td>
+</tr>
+<tr>
+<td><strong>Fine-grained (YAML)</strong></td>
+<td>Explicitly declared per job via the <code>permissions:</code> key.</td>
+<td>Explicitly declared per job via the <code>permissions:</code> key.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Security Setup Tips</h2>
+<p>Securing your digital workspace against unauthorized token misuse involves enforcing strict boundaries both in the GitHub UI and directly inside your workflow YAML files.</p>
+<ul>
+<li><strong>Enforce Read-Only Defaults:</strong> Always configure your global repository settings to grant read-only permissions by default. Force developers to explicitly request write permissions only inside specific jobs that require them.</li>
+<li><strong>Utilize Job-Level Permissions:</strong> Declare the <code>permissions</code> block at the job level rather than the workflow level to minimize the blast radius if a single job is compromised. Example:
+<code>permissions: contents: read</code></li>
+<li><strong>Restrict Fork PRs:</strong> Ensure that pull requests from public forks always receive read-only tokens and never have access to repository secrets, preventing malicious actors from printing secrets in build logs.</li>
+<li><strong>Implement OIDC for Cloud Providers:</strong> Instead of storing long-lived cloud credentials (such as AWS IAM keys) in GitHub Secrets, use OpenID Connect (OIDC) to securely exchange tokens dynamically with your cloud provider based on exact workflow assertions.</li>
+</ul>
+
+<h2>Verification Rules</h2>
+<p>Verifying that your workflow permissions are functioning as intended requires active testing and auditing of your repository logs.</p>
+<ul>
+<li><strong>Audit API Responses:</strong> Run a test workflow that attempts an unauthorized write action (e.g., creating an issue or pushing a tag) when the job permissions are explicitly set to <code>contents: read</code>. Verify that the GitHub API returns a <code>403 Forbidden</code> status code.</li>
+<li><strong>Review Audit Logs:</strong> Organization owners should routinely inspect the organization audit log for events matching <code>repo.config.actions_workflow_permissions_updated</code> to track administrative modifications.</li>
+<li><strong>Inspect Token Scopes:</strong> Use the GitHub CLI or a debugging step in your workflow to inspect the scopes of the active <code>GITHUB_TOKEN</code> using introspection endpoints to confirm it matches your YAML declarations.</li>
+</ul>
+
+<h2>Troubleshooting Steps</h2>
+<p>When workflows fail due to permission denials, systematic troubleshooting can resolve the bottleneck quickly without compromising security.</p>
+<ul>
+<li><strong>Symptom: <code>Resource not accessible by integration</code> error.</strong>
+<br><strong>Resolution:</strong> This error occurs when a step attempts a write operation (like pushing a commit or creating a release) while the token scope is restricted. Open your workflow YAML file and add a <code>permissions:</code> block to the affected job specifying the necessary write access (e.g., <code>contents: write</code>). Alternatively, check the repository settings to ensure that workflow actions are permitted to write to the repository.</li>
+<li><strong>Symptom: Actions cannot push changes back to the repository.</strong>
+<br><strong>Resolution:</strong> Verify that the repository setting <strong>Allow GitHub Actions to create and approve pull requests</strong> is enabled if your workflow relies on automated PR generation. Additionally, check that the user or app executing the workflow has not had its branch protection rules violated.</li>
+<li><strong>Symptom: External deployment failing with authentication errors.</strong>
+<br><strong>Resolution:</strong> If your workflow relies on OIDC federation to assume cloud roles, confirm that the subject claim in your cloud provider's IAM trust policy matches the exact repository path, environment name, or branch specified in your workflow run.</li>
+</ul>
+<hr><p>Need setup or workspace assistance? Visit <a href="/">Pvadesk.com</a>.</p></body></html>

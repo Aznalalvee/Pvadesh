@@ -1,6 +1,6 @@
 {
-  "current_day_index": 3,
-  "last_run_date": "2026-12-30",
+  "current_day_index": 4,
+  "last_run_date": "2026-12-31",
   "published": [
     {
       "product_id": 1,
@@ -55,6 +55,12 @@
       "topic": "Checkout customization limits",
       "slug": "shopify-checkout-customization-limits",
       "date": "2026-12-30"
+    },
+    {
+      "product_id": 13,
+      "topic": "Actions workflow permissions",
+      "slug": "github-actions-workflow-permissions",
+      "date": "2026-12-31"
     }
   ],
   "rotation": [
