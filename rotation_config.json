@@ -61,6 +61,12 @@
       "topic": "Actions workflow permissions",
       "slug": "github-actions-workflow-permissions",
       "date": "2026-12-31"
+    },
+    {
+      "product_id": 13,
+      "topic": "Fine-grained personal access tokens",
+      "slug": "github-fine-grained-personal-access-tokens",
+      "date": "2026-12-31"
     }
   ],
   "rotation": [
