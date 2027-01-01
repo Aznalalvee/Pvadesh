@@ -79,6 +79,12 @@
       "topic": "Company page admin roles",
       "slug": "linkedin-company-page-admin-roles",
       "date": "2027-01-01"
+    },
+    {
+      "product_id": 10,
+      "topic": "Workplace email verification",
+      "slug": "linkedin-workplace-email-verification",
+      "date": "2027-01-01"
     }
   ],
   "rotation": [
