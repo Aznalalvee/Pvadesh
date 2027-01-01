@@ -1,6 +1,6 @@
 {
-  "current_day_index": 4,
-  "last_run_date": "2026-12-31",
+  "current_day_index": 5,
+  "last_run_date": "2027-01-01",
   "published": [
     {
       "product_id": 1,
@@ -73,6 +73,12 @@
       "topic": "OAuth app redirect mismatch",
       "slug": "github-oauth-app-redirect-mismatch",
       "date": "2026-12-31"
+    },
+    {
+      "product_id": 10,
+      "topic": "Company page admin roles",
+      "slug": "linkedin-company-page-admin-roles",
+      "date": "2027-01-01"
     }
   ],
   "rotation": [
