@@ -130,6 +130,41 @@ for p in products:
         f.write(build_html(p))
     sitemap_lines.append(f'  <url><loc>{DOMAIN}/products/{p["slug"]}/</loc><priority>0.8</priority></url>')
 
+if os.path.exists("index.html"):
+    with open("index.html", "r", encoding="utf-8") as f:
+        idx_html = f.read()
+    for p in products:
+        idx_html = idx_html.replace(f'href="/product.html?id={p["id"]}"', f'href="/products/{p["slug"]}/"')
+        idx_html = idx_html.replace(f'href="product.html?id={p["id"]}"', f'href="/products/{p["slug"]}/"')
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(idx_html)
+
+promo_box = (
+    '<div style="margin-top:32px;padding:20px;background:#111827;border:1px solid #1f2937;border-radius:16px;">'
+    '<h3 style="color:#fff;font-weight:800;margin-bottom:10px;">Buy Verified PVA Accounts (Instant Delivery)</h3>'
+    '<p style="color:#9ca3af;font-size:14px;margin-bottom:12px;">Need clean, residential-IP verified accounts with 7-day replacement guarantee? Explore our catalog:</p>'
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px;">'
+    + "".join([f'<a href="/products/{p["slug"]}/" style="padding:6px 12px;background:#1f2937;color:#60a5fa;border-radius:8px;text-decoration:none;">{p["name"]}</a>' for p in products[:10]])
+    + '</div></div>'
+)
+
+for blog_dir in ["blog", "posts"]:
+    if os.path.isdir(blog_dir):
+        for root, _, files in os.walk(blog_dir):
+            for file in files:
+                if file.endswith(".html"):
+                    b_path = os.path.join(root, file)
+                    rel_url = b_path.replace("\\", "/")
+                    if rel_url.endswith("index.html"):
+                        rel_url = rel_url[:-10]
+                    sitemap_lines.append(f'  <url><loc>{DOMAIN}/{rel_url}</loc><priority>0.7</priority></url>')
+                    with open(b_path, "r", encoding="utf-8") as bf:
+                        b_html = bf.read()
+                    if "Buy Verified PVA Accounts (Instant Delivery)" not in b_html and "</body>" in b_html:
+                        b_html = b_html.replace("</body>", promo_box + "\n</body>", 1)
+                        with open(b_path, "w", encoding="utf-8") as bf:
+                            bf.write(b_html)
+
 sitemap_lines.append('</urlset>')
 
 with open("sitemap.xml", "w", encoding="utf-8") as f:
@@ -138,4 +173,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print("SUCCESS: All 22 product pages upgraded!")
+print("SUCCESS: Homepage links, blog internal links, and 22 SEO pages updated!")
