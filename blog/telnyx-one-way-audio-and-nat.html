@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Telnyx: One-way audio and NAT | Pvadesk.com</title>
+<meta name="description" content="Technical troubleshooting guide: Telnyx: One-way audio and NAT.">
+<link rel="canonical" href="https://pvadesk.com/blog/telnyx-one-way-audio-and-nat">
+<style>:root{color-scheme:light dark}body{font:1.05rem/1.65 system-ui;max-width:44rem;margin:auto;padding:1.5rem}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #888;padding:.5rem}aside{border:1px solid #888;padding:1rem;border-radius:8px;margin-bottom:1.5rem}</style>
+</head><body><p><a href="/">&larr; Back to Pvadesk.com</a></p><h1>Telnyx: One-way audio and NAT</h1><aside><h2>Quick Summary</h2>This technical guide details the configuration and management of one-way audio issues and Network Address Translation (NAT) traversal within the Telnyx Mission Control Portal. It covers exact configuration paths, required network parameters for SIP trunking and WebRTC, security best practices, and systematic troubleshooting methodologies to ensure reliable, bidirectional voice streams for self-hosted and enterprise communication infrastructures.</aside>
+
+<h2>Understanding One-Way Audio and NAT in VoIP</h2>
+<p>One-way audio is a prevalent issue in Voice over IP (VoIP) deployments where signaling succeeds, call establishment occurs, but audio is only heard in one direction (or not at all). In a Telnyx infrastructure environment, this is almost exclusively caused by Network Address Translation (NAT) misconfigurations. When private IP addresses and internal port mappings used behind a firewall or Session Border Controller (SBC) are signaled to the Telnyx Public Media servers, the media stream (RTP/RTCP) is routed to unreachable private destinations instead of the public-facing NAT IP.</p>
+
+<p>Telnyx relies on standard protocols such as Interactive Connectivity Establishment (ICE), Session Traversal Utilities for NAT (STUN), and Traversal Using Relays around NAT (TURN) to resolve endpoint topologies. Account administrators managing their own Telnyx portals must ensure that both SIP signaling parameters and local firewall rules cooperate to allow dynamic media routing.</p>
+
+<h2>Exact Portal Settings Paths and Configuration</h2>
+<p>To configure your Telnyx environment for optimal NAT traversal and to mitigate one-way audio, navigate the Mission Control Portal using the exact paths outlined below.</p>
+
+<h3>Configuring SIP Connections for NAT Traversal</h3>
+<ul>
+<li>Log into the <strong>Telnyx Mission Control Portal</strong>.</li>
+<li>Navigate to the left-hand navigation menu and click on <strong>Voice</strong>.</li>
+<li>Select <strong>SIP Connections</strong> from the submenu.</li>
+<li>Click on your existing connection or create a new one by clicking <strong>Add SIP Connection</strong>.</li>
+<li>Under the <strong>Basic Settings</strong> tab, ensure your connection name and region are defined.</li>
+<li>Scroll down to the <strong>Advanced Settings</strong> section to configure transport and NAT parameters.</li>
+<li>Locate the <strong>RTP Settings</strong>. Ensure that <strong>RTCP Multiplexing</strong> is enabled if your PBX supports it, and verify that your media encryption (SRTP) settings match your local gateway configuration (Disabled, Optional, or Mandatory).</li>
+</ul>
+
+<h3>Configuring Call Control Applications (WebRTC / API)</h3>
+<ul>
+<li>From the main dashboard, navigate to <strong>Voice</strong> and select <strong>Call Control</strong>.</li>
+<li>Select your application or click <strong>Create App</strong>.</li>
+<li>In the application configuration view, locate the <strong>WebRTC</strong> or <strong>Connection Settings</strong>.</li>
+<li>Specify your STUN and TURN server configurations. Telnyx provides public STUN infrastructure, but enterprise setups utilizing behind-the-wall clients should explicitly declare ICE candidates.</li>
+</ul>
+
+<h2>Network and Firewall Verification Rules</h2>
+<p>Before deployment, network administrators must verify that firewall policies allow bidirectional Real-time Transport Protocol (RTP) traffic originating from and terminating at Telnyx media IPs. Failure to open the correct port ranges results in dropped media streams.</p>
+
+<ol>
+<li><strong>Allow UDP Port Ranges:</strong> Ensure outbound and inbound UDP ports ranging from <code>10000</code> to <code>20000</code> (or the specific dynamic range configured on your local PBX/SBC) are open on your corporate firewall. Telnyx media servers transmit RTP packets across these ports.</li>
+<li><strong>Disable SIP ALG:</strong> Stateful inspection firewalls often feature a "SIP Application Layer Gateway" (SIP ALG) module that rewrites SIP headers. SIP ALG frequently corrupts SDP (Session Description Protocol) payloads, leading to mismatched IP addresses and one-way audio. Disable SIP ALG entirely on your router/firewall.</li>
+<li><strong>Public IP Mapping:</strong> If your PBX resides behind a static NAT, ensure that your SIP profile explicitly defines the external public IP address rather than relying on automatic local address detection.</li>
+</ol>
+
+<h2>NAT Traversal Comparison</h2>
+<table>
+<thead>
+<tr>
+<th>Traversal Method</th>
+<th>Primary Function</th>
+<th>Telnyx Portal Relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STUN</strong></td>
+<td>Discovers public IP and port mapped by NAT.</td>
+<td>Configured on local PBX/Client pointing to public servers.</td>
+</tr>
+<tr>
+<td><strong>TURN</strong></td>
+<td>Relays media streams when direct peer-to-peer fails.</td>
+<td>Utilized in restrictive enterprise firewalls and WebRTC apps.</td>
+</tr>
+<tr>
+<td><strong>ICE</strong></td>
+<td>Gathers all network candidates and tests connectivity.</td>
+<td>Enabled via advanced SIP connection and WebRTC profiles.</td>
+</tr>
+<tr>
+<td><strong>SBC / Static NAT</strong></td>
+<td>Performs deterministic header and payload rewriting.</td>
+<td>Managed on local hardware interfacing with Telnyx IPs.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Security Setup Tips</h2>
+<p>Maintaining a secure voice infrastructure while accommodating NAT traversal requires strict adherence to network hardening principles.</p>
+
+<ul>
+<li><strong>IP Whitelisting:</strong> In the Telnyx Portal under your SIP Connection settings, restrict incoming traffic by defining <strong>IP Authentication</strong>. Enter only the static public IP addresses of your PBX or SBC. Never use open credentials without IP restrictions.</li>
+<li><strong>Credential Rotation:</strong> If utilizing username and password authentication, enforce strong, randomly generated passwords within the portal and update them periodically.</li>
+<li><strong>Transport Layer Security (TLS):</strong> Configure your SIP connections to use TLS (TCP port 5061) instead of plain UDP (port 5060) to encrypt signaling traffic against eavesdropping. Pair this with Secure RTP (SRTP) for media encryption.</li>
+</ul>
+
+<h2>Troubleshooting One-Way Audio Issues</h2>
+<p>When investigating one-way audio within a Telnyx-managed environment, execute the following systematic diagnostic steps:</p>
+
+<ol>
+<li><strong>Capture SIP Signaling and SDP:</strong> Use tools like Homer, Wireshark, or your PBX built-in packet capture utility to inspect the INVITE and 200 OK messages. Look at the <code>c=</code> (Connection Data) and <code>m=</code> (Media) lines inside the SDP body. If the IP address listed inside the SDP is a private range (e.g., <code>192.168.x.x</code> or <code>10.x.x.x</code>), your PBX is failing to inject its public NAT IP.</li>
+<li><strong>Analyze Telnyx Call Flow Logs:</strong> Navigate to the <strong>Telnyx Portal</strong> &gt; <strong>Reports</strong> &gt; <strong>Call Detail Records (CDRs)</strong> or use the Debugging tools to trace the specific call UUID. Review the media metrics to check if RTP packets are being received by Telnyx servers.</li>
+<li><strong>Verify Local Port Mappings:</strong> Ensure that your router is not performing symmetric NAT transformations that unpredictably change source ports for outbound RTP streams, which breaks established stateful UDP sessions.</li>
+<li><strong>Test with Direct Public IP:</strong> Temporarily place a test client or softphone with built-in STUN capabilities directly on a public IP or a DMZ (if safely isolated) to isolate whether the firewall's NAT mapping is the root cause of the audio failure.</li>
+</ol>
+<hr><p>Need setup or workspace assistance? Visit <a href="/">Pvadesk.com</a>.</p></body></html>

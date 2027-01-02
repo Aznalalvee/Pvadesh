@@ -91,6 +91,12 @@
       "topic": "SIP registration failures",
       "slug": "telnyx-sip-registration-failures",
       "date": "2027-01-02"
+    },
+    {
+      "product_id": 21,
+      "topic": "One-way audio and NAT",
+      "slug": "telnyx-one-way-audio-and-nat",
+      "date": "2027-01-02"
     }
   ],
   "rotation": [
