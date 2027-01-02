@@ -101,7 +101,7 @@ def build_html(p):
     title_tag = f'<title>Buy Verified {p["name"]} in Bulk — From ${p["price"]} | Pvadesk.com</title>'
     meta_desc = f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} 30–60 min delivery & 7-day replacement guarantee at Pvadesk.com.">'
     canonical = f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">'
-    inject_head = f'<base href="/"><script>if(!location.search)history.replaceState(null,"","?id={p["id"]}");</script>'
+    inject_head = f'<base href="/"><script>if(!location.search)history.replaceState(null,"","/products/{p["slug"]}/?id={p["id"]}");</script>'
 
     page = base_html
     if "<title>" in page and "</title>" in page:
