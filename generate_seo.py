@@ -91,10 +91,10 @@ if os.path.exists("index.html"):
         idx_html = f.read()
 
     for p in products:
-        pid = p["id"]
+        escaped_name = re.escape(p["name"])
         correct_href = f'href="/products/{p["slug"]}/"'
         idx_html = re.sub(
-            rf'(data-add="{pid}"[^>]*>[\s\S]{{0,300}}?)href="[^"]*"',
+            rf'(<h3[^>]*>\s*{escaped_name}\s*</h3>[\s\S]{{0,650}}?)href="[^"]*"',
             rf'\1{correct_href}',
             idx_html
         )
@@ -110,4 +110,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print(f"SUCCESS: All {len(products)} product pages and homepage links fixed!")
+print(f"SUCCESS: All {len(products)} product pages, sitemap, and homepage links fixed!")
