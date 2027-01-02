@@ -499,13 +499,23 @@ let selectedCoin = "TRC20";
           </div>
 
           <!-- Crypto Wallet Box -->
-          <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-gray-400 uppercase">Instant Crypto Payment (USDT TRC-20)</span>
-              <button type="button" onclick="copyWallet()" id="copyBtn" class="text-xs px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-blue-400 font-semibold">Copy Address</button>
-            </div>
-            <code class="block text-xs text-emerald-400 break-all font-mono">${CONFIG.WALLET_TRC20}</code>
-          </div>
+          <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="text-xs font-bold uppercase text-gray-400">Select Crypto Payment</span>
+    <div class="flex flex-wrap gap-1.5">
+      ${["TRC20", "BEP20", "BTC", "LTC"].map(c => `
+        <button type="button" onclick="selectCoin('${c}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${selectedCoin === c ? 'bg-blue-600 border-blue-500 text-white' : 'bg-gray-800 border-gray-700 text-gray-300 hover:text-white'}">
+          ${c === 'TRC20' ? 'USDT (TRC20)' : c === 'BEP20' ? 'USDT (BEP20)' : c}
+        </button>
+      `).join("")}
+    </div>
+  </div>
+  <div class="flex items-center justify-between gap-2 pt-1">
+    <code class="block text-xs text-emerald-400 break-all font-mono">${CONFIG["WALLET_" + selectedCoin]}</code>
+    <button type="button" onclick="copyWallet()" id="copyBtn" class="shrink-0 text-xs px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold">Copy Address</button>
+  </div>
+</div>
+
 
           <!-- Action Buttons -->
           <div class="grid sm:grid-cols-2 gap-3 pt-1">
@@ -585,14 +595,20 @@ let selectedCoin = "TRC20";
       render();
     };
 
-    window.copyWallet = async () => {
-      await navigator.clipboard.writeText(CONFIG.WALLET_TRC20);
-      const btn = document.getElementById("copyBtn");
-      if (btn) {
-        btn.textContent = "✓ Copied!";
-        setTimeout(() => btn.textContent = "Copy Address", 1500);
-      }
-    };
+    window.selectCoin = (c) => {
+  selectedCoin = c;
+  render();
+};
+
+window.copyWallet = async () => {
+  await navigator.clipboard.writeText(CONFIG["WALLET_" + selectedCoin]);
+  const btn = document.getElementById("copyBtn");
+  if (btn) {
+    btn.textContent = "✓ Copied!";
+    setTimeout(() => btn.textContent = "Copy Address", 1500);
+  }
+};
+
 
     render();
   </script>
