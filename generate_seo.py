@@ -12,19 +12,44 @@ pattern = re.compile(
     re.DOTALL
 )
 
-def make_slug(name):
-    s = name.lower()
-    s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
-    if not s.startswith("buy-"):
-        s = "buy-" + s
-    return s
+def make_clean_slug(name):
+    n = name.lower()
+    mapping = [
+        ("gmail", "buy-gmail-accounts"),
+        ("google voice", "buy-google-voice-accounts"),
+        ("instagram", "buy-instagram-accounts"),
+        ("twitter", "buy-twitter-x-accounts"),
+        ("facebook", "buy-facebook-accounts"),
+        ("linkedin", "buy-linkedin-accounts"),
+        ("snapchat", "buy-snapchat-accounts"),
+        ("edu mail", "buy-edu-mail-accounts"),
+        ("yahoo", "buy-yahoo-accounts"),
+        ("hotmail", "buy-hotmail-accounts"),
+        ("outlook", "buy-outlook-accounts"),
+        ("student developer", "buy-github-student-developer-pack"),
+        ("github", "buy-github-accounts"),
+        ("telegram", "buy-telegram-accounts"),
+        ("reddit", "buy-reddit-accounts"),
+        ("discord", "buy-discord-accounts"),
+        ("apple", "buy-apple-developer-enterprise-accounts"),
+        ("shopify", "buy-shopify-accounts"),
+        ("airbnb", "buy-airbnb-host-accounts"),
+        ("twilio", "buy-twilio-accounts"),
+        ("telnyx", "buy-telnyx-accounts"),
+        ("indeed", "buy-indeed-employer-accounts"),
+    ]
+    for key, slug in mapping:
+        if key in n:
+            return slug
+    s = re.sub(r'[^a-z0-9]+', '-', n).strip('-')
+    return s if s.startswith("buy-") else "buy-" + s
 
 products = []
 for match in pattern.finditer(base_html):
     pid, name, h1, lead, price = match.groups()
     products.append({
         "id": pid,
-        "slug": make_slug(name),
+        "slug": make_clean_slug(name),
         "name": name,
         "h1": h1,
         "desc": lead,
@@ -64,9 +89,23 @@ for p in products:
 if os.path.exists("index.html"):
     with open("index.html", "r", encoding="utf-8") as f:
         idx_html = f.read()
-    for p in products:
-        idx_html = idx_html.replace(f'href="/product.html?id={p["id"]}"', f'href="/products/{p["slug"]}/"')
-        idx_html = idx_html.replace(f'href="product.html?id={p["id"]}"', f'href="/products/{p["slug"]}/"')
+
+    def fix_card_link(m):
+        card_html = m.group(0)
+        id_match = re.search(r'data-add="(\d+)"', card_html)
+        if id_match:
+            cid = id_match.group(1)
+            for p in products:
+                if p["id"] == cid:
+                    card_html = re.sub(r'href="[^"]*"', f'href="/products/{p["slug"]}/"', card_html)
+                    break
+        return card_html
+
+    idx_html = re.sub(
+        r'<div class="product-card[\s\S]*?View →</a>\s*</div>\s*</div>\s*</div>',
+        fix_card_link,
+        idx_html
+    )
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(idx_html)
 
@@ -78,4 +117,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print(f"SUCCESS: Cleaned old folders and generated {len(products)} exact product pages!")
+print(f"SUCCESS: Matched all {len(products)} exact products!")
