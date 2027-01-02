@@ -30,11 +30,11 @@ CATALOG = [
     {"id": 22, "name": "Indeed Accounts",                       "cat": "Business", "price": 40,   "min": 1,  "slug": "buy-indeed-accounts"},
 ]
 
-# ১. products.json ফাইলটি ১০০% সঠিক আইডি ও নামে আপডেট করা
+# ১. products.json আপডেট
 with open("products.json", "w", encoding="utf-8") as f:
     json.dump(CATALOG, f, indent=2)
 
-# ২. product.html আপডেট করা
+# ২. product.html আপডেট
 with open("product.html", "r", encoding="utf-8") as f:
     base_html = f.read()
 
@@ -42,7 +42,7 @@ base_html = base_html.replace("Indeed Employer Accounts", "Indeed Accounts")
 with open("product.html", "w", encoding="utf-8") as f:
     f.write(base_html)
 
-# ৩. পুরনো products ফোল্ডার মুছে নতুন করে বানানো
+# ৩. সব ২২টি SEO পেজ তৈরি
 shutil.rmtree("products", ignore_errors=True)
 
 sitemap_lines = [
@@ -73,21 +73,37 @@ for p in CATALOG:
 
     sitemap_lines.append(f'  <url><loc>{DOMAIN}/products/{p["slug"]}/</loc><priority>0.8</priority></url>')
 
-# ৪. index.html-এর প্রতিটি কার্ডের হুবহু নাম দেখে সঠিক View লিংক বসানো
+# ৪. index.html-এর উপরের কার্ডগুলো + নিচের const PRODUCTS লিস্ট + Quick View লিংক সব ১০০% আপডেট
 if os.path.exists("index.html"):
     with open("index.html", "r", encoding="utf-8") as f:
         idx_html = f.read()
 
     idx_html = idx_html.replace("Indeed Employer Accounts", "Indeed Accounts")
 
+    # উপরের HTML কার্ডগুলোর ভেতরের নাম দেখে সঠিক View লিংক বসানো (সীমা বাড়িয়ে ১২০০ ক্যারেক্টার করা হয়েছে)
     for p in CATALOG:
         escaped_name = re.escape(p["name"])
         correct_href = f'href="/products/{p["slug"]}/"'
         idx_html = re.sub(
-            rf'(<h3[^>]*>\s*{escaped_name}\s*</h3>[\s\S]{{0,650}}?)href="[^"]*"',
+            rf'(<h3[^>]*>[\s\S]{{0,50}}?{escaped_name}[\s\S]{{0,50}}?</h3>[\s\S]{{0,1200}}?)href="[^"]*"',
             rf'\1{correct_href}',
             idx_html
         )
+
+    # নিচের <script> অংশে থাকা const PRODUCTS = [...] লিস্টটিও ২২টি প্রোডাক্ট দিয়ে আপডেট করা
+    js_items = []
+    for p in CATALOG:
+        js_items.append(
+            f'  {{ id: {p["id"]}, name: "{p["name"]}", category: "{p["cat"]}", price: {p["price"]}, min_qty: {p["min"]}, slug: "{p["slug"]}" }}'
+        )
+    new_products_js = "const PRODUCTS = [\n" + ",\n".join(js_items) + "\n];"
+    idx_html = re.sub(r'const PRODUCTS = \[[\s\S]*?\];', new_products_js, idx_html, count=1)
+
+    # Quick View মডালের View বাটনের লিংকও ক্লিন URL করা
+    idx_html = idx_html.replace(
+        '$("#qvView").href = "/product.html?id=" + encodeURIComponent(p.id);',
+        '$("#qvView").href = "/products/" + (p.slug || "buy-gmail-accounts") + "/";'
+    )
 
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(idx_html)
@@ -100,4 +116,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print("SUCCESS: products.json, index.html, product.html, and all 22 pages synced!")
+print("SUCCESS: 100% synced HTML cards, JS PRODUCTS array, Quick View modal, and all 22 pages!")
