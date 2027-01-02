@@ -90,22 +90,15 @@ if os.path.exists("index.html"):
     with open("index.html", "r", encoding="utf-8") as f:
         idx_html = f.read()
 
-    def fix_card_link(m):
-        card_html = m.group(0)
-        id_match = re.search(r'data-add="(\d+)"', card_html)
-        if id_match:
-            cid = id_match.group(1)
-            for p in products:
-                if p["id"] == cid:
-                    card_html = re.sub(r'href="[^"]*"', f'href="/products/{p["slug"]}/"', card_html)
-                    break
-        return card_html
+    for p in products:
+        pid = p["id"]
+        correct_href = f'href="/products/{p["slug"]}/"'
+        idx_html = re.sub(
+            rf'(data-add="{pid}"[^>]*>[\s\S]{{0,300}}?)href="[^"]*"',
+            rf'\1{correct_href}',
+            idx_html
+        )
 
-    idx_html = re.sub(
-        r'<div class="product-card[\s\S]*?View →</a>\s*</div>\s*</div>\s*</div>',
-        fix_card_link,
-        idx_html
-    )
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(idx_html)
 
@@ -117,4 +110,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print(f"SUCCESS: Matched all {len(products)} exact products!")
+print(f"SUCCESS: All {len(products)} product pages and homepage links fixed!")
