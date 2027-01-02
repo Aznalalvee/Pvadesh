@@ -22,7 +22,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add -A products/ sitemap.xml robots.txt index.html product.html
+          git add -A products/ sitemap.xml robots.txt index.html product.html products.json
           if ! git diff --staged --quiet; then
             git commit -m "Auto-generate exact SEO product pages and sitemap"
             git pull --rebase
