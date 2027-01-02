@@ -99,9 +99,8 @@ def build_rich_content(p):
 
 def build_html(p):
     title_tag = f'<title>Buy Verified {p["name"]} in Bulk — From ${p["price"]} | Pvadesk.com</title>'
-    meta_desc = f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} 30–60 min delivery & 7-day replacement guarantee at Pvadesk.com.">'
+    meta_desc = f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} 15–30 min delivery & 7-day replacement guarantee at Pvadesk.com.">'
     canonical = f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">'
-    inject_head = f'<base href="/"><script>if(!location.search)history.replaceState(null,"","/products/{p["slug"]}/?id={p["id"]}");</script>'
 
     page = base_html
     if "<title>" in page and "</title>" in page:
@@ -109,13 +108,10 @@ def build_html(p):
         end = page.find("</title>") + 8
         page = page[:start] + title_tag + "\n  " + meta_desc + "\n  " + canonical + page[end:]
 
-    page = page.replace("<head>", "<head>\n  " + inject_head, 1)
-    rich_block = build_rich_content(p)
-    if "</body>" in page:
-        page = page.replace("</body>", rich_block + "\n</body>", 1)
-    else:
-        page += rich_block
+    page = page.replace("<head>", '<head>\n  <base href="/">', 1)
+    page = page.replace('const id = params.get("id") || "1";', f'const id = "{p["id"]}";')
     return page
+
 
 sitemap_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
