@@ -18,7 +18,7 @@ jobs:
           python-version: '3.11'
       - name: Generate SEO Pages
         run: python generate_seo.py
-            - name: Commit generated files
+      - name: Commit generated files
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
