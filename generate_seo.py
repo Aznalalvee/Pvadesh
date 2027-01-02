@@ -7,10 +7,8 @@ DOMAIN = "https://pvadesk.com"
 with open("product.html", "r", encoding="utf-8") as f:
     base_html = f.read()
 
-pattern = re.compile(
-    r'"(\d+)":\s*\{\s*id:\s*\1,.*?name:\s*"([^"]+)",.*?h1:\s*"([^"]+)",.*?lead:\s*"([^"]+)".*?price:\s*([\d.]+)',
-    re.DOTALL
-)
+# শুধু id এবং name বের করার সহজ ও নির্ভুল প্যাটার্ন
+pattern = re.compile(r'"(\d+)":\s*\{\s*id:\s*\1,\s*name:\s*"([^"]+)"')
 
 def make_clean_slug(name):
     n = name.lower()
@@ -46,19 +44,16 @@ def make_clean_slug(name):
 
 products = []
 for match in pattern.finditer(base_html):
-    pid, name, h1, lead, price = match.groups()
+    pid, name = match.groups()
     products.append({
         "id": pid,
         "slug": make_clean_slug(name),
-        "name": name,
-        "h1": h1,
-        "desc": lead,
-        "price": price
+        "name": name
     })
 
 def build_html(p):
-    title_tag = f'<title>{p["h1"]} — From ${p["price"]} | Pvadesk.com</title>'
-    meta_desc = f'<meta name="description" content="{p["desc"]} Starting at ${p["price"]} with 15–30 min delivery & 7-day replacement guarantee at Pvadesk.com.">'
+    title_tag = f'<title>Buy Verified {p["name"]} in Bulk | Pvadesk.com</title>'
+    meta_desc = f'<meta name="description" content="Buy verified {p["name"]} in bulk. Clean residential IP creation, 15–30 min delivery & 7-day replacement guarantee at Pvadesk.com.">'
     canonical = f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">'
 
     page = base_html
@@ -75,7 +70,7 @@ shutil.rmtree("products", ignore_errors=True)
 
 sitemap_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://sitemaps.org' + '/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org' + '/schemas/sitemap/0.9">',
     f'  <url><loc>{DOMAIN}/</loc><priority>1.0</priority></url>'
 ]
 
@@ -110,4 +105,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print(f"SUCCESS: All {len(products)} product pages, sitemap, and homepage links fixed!")
+print(f"SUCCESS: Generated {len(products)} exact product pages!")
