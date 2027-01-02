@@ -34,15 +34,15 @@ def build_html(p):
     title_tag = f'<title>Buy Verified {p["name"]} in Bulk — From ${p["price"]} | Pvadesk.com</title>'
     meta_desc = f'<meta name="description" content="Buy verified {p["name"]} starting at ${p["price"]}. {p["desc"]} Instant delivery & 7-day replacement guarantee at Pvadesk.com.">'
     canonical = f'<link rel="canonical" href="{DOMAIN}/products/{p["slug"]}/">'
-    inject_id = f'<script>if(!location.search)history.replaceState(null,"","?id={p["id"]}");</script>'
-    
+    inject_head = f'<base href="/"><script>if(!location.search)history.replaceState(null,"","?id={p["id"]}");</script>'
+
     page = base_html
     if "<title>" in page and "</title>" in page:
         start = page.find("<title>")
         end = page.find("</title>") + 8
         page = page[:start] + title_tag + "\n  " + meta_desc + "\n  " + canonical + page[end:]
-    
-    page = page.replace("<head>", "<head>\n  " + inject_id, 1)
+
+    page = page.replace("<head>", "<head>\n  " + inject_head, 1)
     return page
 
 sitemap_lines = [
@@ -66,4 +66,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print("SUCCESS: All 22 pages now use product.html design!")
+print("SUCCESS: All 22 pages updated!")
