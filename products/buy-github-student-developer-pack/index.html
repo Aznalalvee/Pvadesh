@@ -387,7 +387,8 @@
 
     let selectedTierIdx = Math.max(0, data.tiers.findIndex(t => t.popular));
     let selectedQty = data.min_qty;
-
+let selectedCoin = "TRC20";
+    
     function render() {
       const tier = data.tiers[selectedTierIdx];
       const total = (tier.price * selectedQty).toFixed(2);
