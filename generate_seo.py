@@ -1,5 +1,6 @@
 import os
 import re
+import shutil
 
 DOMAIN = "https://pvadesk.com"
 
@@ -45,10 +46,11 @@ def build_html(p):
     page = page.replace('const id = params.get("id") || "1";', f'const id = "{p["id"]}";')
     return page
 
+shutil.rmtree("products", ignore_errors=True)
+
 sitemap_lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://sitemaps.org' + '/schemas/sitemap/0.9">',    '<urlset xmlns="http://sitemaps.org' + '/schemas/sitemap/0.9">',
-    
+    '<urlset xmlns="http://sitemaps.org' + '/schemas/sitemap/0.9">',
     f'  <url><loc>{DOMAIN}/</loc><priority>1.0</priority></url>'
 ]
 
@@ -76,4 +78,4 @@ with open("sitemap.xml", "w", encoding="utf-8") as f:
 with open("robots.txt", "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 
-print(f"SUCCESS: Matched {len(products)} exact products from product.html!")
+print(f"SUCCESS: Cleaned old folders and generated {len(products)} exact product pages!")
